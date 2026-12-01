@@ -106,15 +106,14 @@
         </div>
       </section>
 
-      <!-- TAB 3: KELOLA DOKUMEN DIP (TAMBAH, EDIT, HAPUS) -->
+      <!-- TAB 3: KELOLA DOKUMEN DIP -->
       <section id="tab-dip" class="tab-content hidden space-y-6">
-        <!-- Form Tambah DIP -->
         <div class="bg-white rounded-2xl shadow p-6 max-w-2xl">
           <h2 class="font-bold text-lg mb-4">+ Tambah Dokumen Informasi Publik (DIP) Baru</h2>
           <form onsubmit="simpanDIP(event)" class="space-y-4 text-sm">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="font-semibold block mb-1">Kategori Informasi *</label>
+                <label class="font-semibold block mb-1">Kategori Utama *</label>
                 <select name="kategori" required class="w-full border rounded-xl px-3 py-2 bg-white">
                   <option value="Informasi Berkala">Informasi Berkala</option>
                   <option value="Informasi Serta-Merta">Informasi Serta-Merta</option>
@@ -127,8 +126,20 @@
               </div>
             </div>
             <div>
-              <label class="font-semibold block mb-1">Judul Informasi / Dokumen *</label>
-              <input type="text" name="judul" required placeholder="Contoh: Laporan Kinerja Instansi Pemerintah (LKJIP) 2025" class="w-full border rounded-xl px-3 py-2">
+              <label class="font-semibold block mb-1">Sub-Kelompok (Pita Judul A, B, C...) *</label>
+              <input type="text" name="sub_kelompok" list="daftar-subkelompok" required placeholder="Pilih atau ketik (misal: A. Profil Kementerian Agama)" class="w-full border rounded-xl px-3 py-2">
+              <datalist id="daftar-subkelompok">
+                <option value="A. Profil Kementerian Agama">
+                <option value="B. Program dan/atau Kegiatan yang Sedang Dijalankan">
+                <option value="C. Informasi Kinerja">
+                <option value="D. Informasi Laporan Keuangan">
+                <option value="E. Informasi Laporan Akses Informasi Publik">
+                <option value="F. Informasi tentang Peraturan, Keputusan, dan/atau Kebijakan">
+              </datalist>
+            </div>
+            <div>
+              <label class="font-semibold block mb-1">Judul Item Informasi / Dokumen *</label>
+              <input type="text" name="judul" required placeholder="Contoh: Alamat Kantor Lengkap / Visi dan Misi / Rencana Kerja Tahunan" class="w-full border rounded-xl px-3 py-2">
             </div>
             <div>
               <label class="font-semibold block mb-1">Unit Kerja / Seksi Pengelola *</label>
@@ -146,7 +157,7 @@
             </div>
             <div>
               <label class="font-semibold block mb-1">Unggah File PDF (Maks 5MB) *</label>
-              <input type="file" id="file-dip" accept=".pdf,.doc,.docx,.xls,.xlsx" required class="w-full border rounded-xl px-3 py-1.5 text-xs">
+              <input type="file" id="file-dip" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.png" required class="w-full border rounded-xl px-3 py-1.5 text-xs">
             </div>
             <button type="submit" id="btn-simpan-dip" class="bg-[#0B5E2B] hover:bg-[#146C38] text-white font-bold px-6 py-3 rounded-xl transition">
               Publikasikan ke Daftar Informasi Publik
@@ -165,9 +176,9 @@
               <thead class="bg-slate-50 text-slate-600 border-b">
                 <tr>
                   <th class="p-3">Kategori</th>
+                  <th class="p-3">Sub-Kelompok</th>
                   <th class="p-3">Judul Informasi</th>
                   <th class="p-3">Unit Kerja</th>
-                  <th class="p-3">Tahun</th>
                   <th class="p-3">File</th>
                   <th class="p-3 text-center">Kelola</th>
                 </tr>
@@ -178,9 +189,8 @@
         </div>
       </section>
 
-      <!-- TAB 4: KELOLA DOKUMEN PPID (TAMBAH, EDIT, HAPUS) -->
+      <!-- TAB 4: KELOLA DOKUMEN PPID -->
       <section id="tab-dokppid" class="tab-content hidden space-y-6">
-        <!-- Form Tambah Dokumen PPID -->
         <div class="bg-white rounded-2xl shadow p-6 max-w-2xl">
           <h2 class="font-bold text-lg mb-4">+ Tambah Dokumen Kelembagaan PPID</h2>
           <form onsubmit="simpanDokPPID(event)" class="space-y-4 text-sm">
@@ -213,7 +223,6 @@
           </form>
         </div>
 
-        <!-- Tabel Daftar Dokumen PPID Terpublikasi -->
         <div class="bg-white rounded-2xl shadow p-6">
           <div class="flex justify-between items-center mb-4">
             <h3 class="font-bold text-lg">Daftar Dokumen Kelembagaan PPID</h3>
@@ -269,7 +278,7 @@
     </div>
   </div>
 
-  <!-- MODAL EDIT DOKUMEN DIP (BARU) -->
+  <!-- MODAL EDIT DOKUMEN DIP -->
   <div id="modal-edit-dip" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl">
       <h3 class="font-bold text-lg mb-4">Edit Dokumen DIP</h3>
@@ -288,6 +297,10 @@
             <label class="font-semibold block mb-1">Tahun *</label>
             <input type="number" id="edit-dip-tahun" required class="w-full border rounded-xl px-3 py-2">
           </div>
+        </div>
+        <div>
+          <label class="font-semibold block mb-1">Sub-Kelompok (Pita Judul A, B, C...) *</label>
+          <input type="text" id="edit-dip-subkelompok" list="daftar-subkelompok" required class="w-full border rounded-xl px-3 py-2">
         </div>
         <div>
           <label class="font-semibold block mb-1">Judul Informasi *</label>
@@ -309,7 +322,7 @@
         </div>
         <div>
           <label class="font-semibold block mb-1">Ganti File PDF (Kosongkan jika tidak diganti)</label>
-          <input type="file" id="edit-dip-file" accept=".pdf,.doc,.docx,.xls,.xlsx" class="w-full border rounded-xl px-3 py-1.5 text-xs">
+          <input type="file" id="edit-dip-file" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.png" class="w-full border rounded-xl px-3 py-1.5 text-xs">
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="tutupModalEditDIP()" class="px-4 py-2 rounded-xl border">Batal</button>
@@ -319,7 +332,7 @@
     </div>
   </div>
 
-  <!-- MODAL EDIT DOKUMEN PPID (BARU) -->
+  <!-- MODAL EDIT DOKUMEN PPID -->
   <div id="modal-edit-dokppid" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl">
       <h3 class="font-bold text-lg mb-4">Edit Dokumen Kelembagaan PPID</h3>
@@ -479,7 +492,7 @@
       `).join('');
     }
 
-    // --- KELOLA DIP (RENDER, TAMBAH, EDIT, HAPUS) ---
+    // --- KELOLA DIP ---
     function renderDIPAdmin(list) {
       const tbody = document.getElementById('tbody-dip-admin');
       if (!list.length) {
@@ -489,9 +502,9 @@
       tbody.innerHTML = list.map(d => `
         <tr class="hover:bg-slate-50">
           <td class="p-3"><span class="px-2 py-1 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-800">${d.kategori}</span></td>
+          <td class="p-3 text-xs font-semibold text-slate-700">${d.sub_kelompok || '-'}</td>
           <td class="p-3 font-medium">${d.judul}</td>
           <td class="p-3 text-xs text-slate-600">${d.unit_kerja}</td>
-          <td class="p-3">${d.tahun}</td>
           <td class="p-3">${d.tautan ? `<a href="${d.tautan}" target="_blank" class="text-blue-600 underline text-xs">Buka File</a>` : '-'}</td>
           <td class="p-3 text-center space-x-1 whitespace-nowrap">
             <button onclick="bukaModalEditDIP('${d.id}')" class="bg-amber-500 hover:bg-amber-600 text-white text-xs px-2.5 py-1.5 rounded-lg font-semibold">Edit</button>
@@ -540,6 +553,7 @@
       document.getElementById('edit-dip-id').value = item.id;
       document.getElementById('edit-dip-kategori').value = item.kategori;
       document.getElementById('edit-dip-tahun').value = item.tahun;
+      document.getElementById('edit-dip-subkelompok').value = item.sub_kelompok || '';
       document.getElementById('edit-dip-judul').value = item.judul;
       document.getElementById('edit-dip-unit').value = item.unit_kerja;
       document.getElementById('edit-dip-ringkasan').value = item.ringkasan || '';
@@ -564,6 +578,7 @@
         id: document.getElementById('edit-dip-id').value,
         kategori: document.getElementById('edit-dip-kategori').value,
         tahun: document.getElementById('edit-dip-tahun').value,
+        sub_kelompok: document.getElementById('edit-dip-subkelompok').value,
         judul: document.getElementById('edit-dip-judul').value,
         unit_kerja: document.getElementById('edit-dip-unit').value,
         ringkasan: document.getElementById('edit-dip-ringkasan').value
@@ -603,7 +618,7 @@
       }
     }
 
-    // --- KELOLA DOKUMEN PPID (RENDER, TAMBAH, EDIT, HAPUS) ---
+    // --- KELOLA DOKUMEN PPID ---
     function renderDokPPIDAdmin(list) {
       const tbody = document.getElementById('tbody-dokppid-admin');
       if (!list.length) {
