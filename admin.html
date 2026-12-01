@@ -60,6 +60,7 @@
         <button onclick="switchTab('tab-permohonan')" id="btn-tab-permohonan" class="tab-btn bg-[#0B5E2B] text-white px-4 py-2 rounded-xl text-sm font-bold">Permohonan Masuk</button>
         <button onclick="switchTab('tab-keberatan')" id="btn-tab-keberatan" class="tab-btn bg-white text-slate-700 px-4 py-2 rounded-xl text-sm font-bold">Pengajuan Keberatan</button>
         <button onclick="switchTab('tab-dip')" id="btn-tab-dip" class="tab-btn bg-white text-slate-700 px-4 py-2 rounded-xl text-sm font-bold">+ Tambah Dokumen DIP</button>
+        <button onclick="switchTab('tab-dokppid')" id="btn-tab-dokppid" class="tab-btn bg-white text-slate-700 px-4 py-2 rounded-xl text-sm font-bold">+ Tambah Dokumen PPID</button>
       </div>
 
       <!-- TAB 1: DAFTAR PERMOHONAN -->
@@ -133,7 +134,7 @@
               <option value="Subbag Tata Usaha">Subbag Tata Usaha</option>
               <option value="Seksi Bimas Islam">Seksi Bimas Islam</option>
               <option value="Seksi Pendidikan Islam">Seksi Pendidikan Islam</option>
-              <option value="Seksi Penyelenggaraan Haji & Umrah">Seksi Penyelenggaraan Haji & Umrah</option>
+              <option value="Seksi Pendidikan Agama dan Keagamaan Islam (PAPKIS)">Seksi Pendidikan Agama dan Keagamaan Islam (PAPKIS)</option>
               <option value="Penyelenggara Zakat & Wakaf">Penyelenggara Zakat & Wakaf</option>
             </select>
           </div>
@@ -147,6 +148,39 @@
           </div>
           <button type="submit" id="btn-simpan-dip" class="bg-[#0B5E2B] hover:bg-[#146C38] text-white font-bold px-6 py-3 rounded-xl transition">
             Publikasikan ke Daftar Informasi Publik
+          </button>
+        </form>
+      </section>
+
+      <!-- TAB 4: FORM TAMBAH DOKUMEN PPID (BARU) -->
+      <section id="tab-dokppid" class="tab-content hidden bg-white rounded-2xl shadow p-6 max-w-2xl">
+        <h2 class="font-bold text-lg mb-4">Unggah Dokumen Kelembagaan PPID</h2>
+        <form onsubmit="simpanDokPPID(event)" class="space-y-4 text-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="font-semibold block mb-1">Jenis Dokumen PPID *</label>
+              <select name="jenis_dokumen" required class="w-full border rounded-xl px-3 py-2 bg-white">
+                <option value="SK Tim PPID">SK Tim PPID</option>
+                <option value="SOP Layanan">SOP Layanan</option>
+                <option value="Laporan Tahunan PPID">Laporan Tahunan PPID</option>
+                <option value="Maklumat & Standar Layanan">Maklumat & Standar Layanan</option>
+              </select>
+            </div>
+            <div>
+              <label class="font-semibold block mb-1">Tahun *</label>
+              <input type="number" name="tahun" value="2026" required class="w-full border rounded-xl px-3 py-2">
+            </div>
+          </div>
+          <div>
+            <label class="font-semibold block mb-1">Judul Dokumen *</label>
+            <input type="text" name="judul" required placeholder="Contoh: SK Pembentukan Tim PPID Kemenag Kab. Pohuwato Tahun 2026" class="w-full border rounded-xl px-3 py-2">
+          </div>
+          <div>
+            <label class="font-semibold block mb-1">Unggah File PDF (Maks 5MB) *</label>
+            <input type="file" id="file-dokppid" accept=".pdf,.doc,.docx" required class="w-full border rounded-xl px-3 py-1.5 text-xs">
+          </div>
+          <button type="submit" id="btn-simpan-dokppid" class="bg-[#0B5E2B] hover:bg-[#146C38] text-white font-bold px-6 py-3 rounded-xl transition">
+            Publikasikan ke Menu Dokumen PPID
           </button>
         </form>
       </section>
@@ -328,6 +362,36 @@
       } finally {
         btn.disabled = false;
         btn.textContent = 'Publikasikan ke Daftar Informasi Publik';
+      }
+    }
+
+    async function simpanDokPPID(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-simpan-dokppid');
+      const file = document.getElementById('file-dokppid').files[0];
+      btn.disabled = true;
+      btn.textContent = 'Mengunggah ke Drive...';
+
+      const payload = Object.fromEntries(new FormData(e.target).entries());
+      payload.action = 'tambahDokumenPPID';
+
+      if (file) {
+        const base64 = await toBase64(file);
+        payload.fileBase64 = base64.split(',')[1];
+        payload.fileName = file.name;
+        payload.fileMime = file.type;
+      }
+
+      try {
+        const res = await fetch(GAS_URL, { method: 'POST', body: JSON.stringify(payload) });
+        const json = await res.json();
+        alert(json.message);
+        if (json.status === 'success') e.target.reset();
+      } catch (err) {
+        alert('Gagal mengunggah dokumen PPID.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Publikasikan ke Menu Dokumen PPID';
       }
     }
 
