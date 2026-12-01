@@ -31,7 +31,7 @@
       </a>
 
       <!-- Menu Navigasi Desktop -->
-      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-700">
+      <nav class="hidden md:flex items-center gap-5 text-sm font-semibold text-slate-700">
         <a href="#" class="bg-kemenag-main text-white px-4 py-2 rounded-lg">Beranda</a>
         <button onclick="openModal('modal-profil')" class="hover:text-kemenag-dark transition">Profil PPID</button>
         <div class="relative group">
@@ -42,6 +42,7 @@
             <button onclick="openModal('modal-keberatan')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-emerald-50 text-slate-700">Pengajuan Keberatan</button>
           </div>
         </div>
+        <button onclick="openModal('modal-dokumen-ppid')" class="hover:text-kemenag-dark transition">Dokumen PPID</button>
         <button onclick="openModal('modal-regulasi')" class="hover:text-kemenag-dark transition">Regulasi</button>
         <a href="#kontak" class="hover:text-kemenag-dark transition">Kontak</a>
       </nav>
@@ -147,10 +148,12 @@
     </div>
 
     <!-- Menu Cepat Mobile -->
-    <div class="mt-6 flex md:hidden justify-center gap-4 text-xs font-semibold text-kemenag-dark">
+    <div class="mt-6 flex flex-wrap md:hidden justify-center gap-3 text-xs font-semibold text-kemenag-dark">
       <button onclick="openModal('modal-profil')" class="underline">Profil PPID</button>
       <span>•</span>
-      <button onclick="openModal('modal-regulasi')" class="underline">Regulasi KIP</button>
+      <button onclick="openModal('modal-dokumen-ppid')" class="underline">Dokumen PPID</button>
+      <span>•</span>
+      <button onclick="openModal('modal-regulasi')" class="underline">Regulasi</button>
       <span>•</span>
       <a href="admin.html" class="underline">Login Petugas</a>
     </div>
@@ -235,6 +238,43 @@
             </thead>
             <tbody id="tabel-dip-body" class="divide-y">
               <tr><td colspan="5" class="p-6 text-center text-slate-500">Memuat data dari server...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1B. MODAL DOKUMEN PPID (BARU) -->
+  <div id="modal-dokumen-ppid" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+      <div class="p-5 border-b flex justify-between items-center bg-kemenag-dark text-white rounded-t-2xl">
+        <h3 class="font-bold text-lg">Dokumen Kelembagaan PPID</h3>
+        <button onclick="closeModal('modal-dokumen-ppid')" class="text-white hover:text-amber-300 text-2xl leading-none">&times;</button>
+      </div>
+      <div class="p-5 space-y-4 overflow-y-auto">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input type="text" id="search-dokppid" onkeyup="filterDokPPID()" placeholder="Cari SK PPID, SOP, Laporan Tahunan..." class="flex-1 border rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-emerald-600">
+          <select id="filter-jenis-dokppid" onchange="filterDokPPID()" class="border rounded-xl px-4 py-2 text-sm bg-white">
+            <option value="">Semua Jenis Dokumen</option>
+            <option value="SK Tim PPID">SK Tim PPID</option>
+            <option value="SOP Layanan">SOP Layanan</option>
+            <option value="Laporan Tahunan PPID">Laporan Tahunan PPID</option>
+            <option value="Maklumat & Standar Layanan">Maklumat & Standar Layanan</option>
+          </select>
+        </div>
+        <div class="overflow-x-auto border rounded-xl">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-emerald-50 text-kemenag-dark font-bold">
+              <tr>
+                <th class="p-3">Jenis Dokumen</th>
+                <th class="p-3">Judul Dokumen</th>
+                <th class="p-3">Tahun</th>
+                <th class="p-3 text-center">Unduh</th>
+              </tr>
+            </thead>
+            <tbody id="tabel-dokppid-body" class="divide-y">
+              <tr><td colspan="4" class="p-6 text-center text-slate-500">Memuat dokumen PPID...</td></tr>
             </tbody>
           </table>
         </div>
@@ -403,12 +443,16 @@
   <script>
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbzICiCpl9CjR59B1LwcoRHO7V8_uorQPgTQILwzz6kRvDd6EPB8xtxnM5dXrioFmx_j/exec';
     let dataDIPCache = [];
+    let dataDokPPIDCache = [];
 
     function openModal(id) {
       document.getElementById(id).classList.remove('hidden');
       document.getElementById(id).classList.add('flex');
       if (id === 'modal-dip' && dataDIPCache.length === 0) {
         loadDataDIP();
+      }
+      if (id === 'modal-dokumen-ppid' && dataDokPPIDCache.length === 0) {
+        loadDataDokPPID();
       }
     }
 
@@ -417,7 +461,7 @@
       document.getElementById(id).classList.remove('flex');
     }
 
-    // 1. AMBIL DATA DIP DARI GOOGLE SHEETS
+    // 1A. AMBIL DATA DIP
     async function loadDataDIP() {
       const tbody = document.getElementById('tabel-dip-body');
       try {
@@ -462,7 +506,51 @@
       renderTabelDIP(filtered);
     }
 
-    // 2. KIRIM PERMOHONAN INFORMASI + UPLOAD KTP
+    // 1B. AMBIL DATA DOKUMEN PPID (BARU)
+    async function loadDataDokPPID() {
+      const tbody = document.getElementById('tabel-dokppid-body');
+      try {
+        const res = await fetch(`${GAS_URL}?action=getDokumenPPID`);
+        const json = await res.json();
+        if (json.status === 'success') {
+          dataDokPPIDCache = json.data;
+          renderTabelDokPPID(dataDokPPIDCache);
+        }
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="4" class="p-6 text-center text-red-500">Gagal memuat dokumen PPID.</td></tr>`;
+      }
+    }
+
+    function renderTabelDokPPID(list) {
+      const tbody = document.getElementById('tabel-dokppid-body');
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="p-6 text-center text-slate-500">Belum ada dokumen kelembagaan PPID yang diunggah.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map(item => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-3"><span class="px-2 py-1 text-xs font-semibold rounded-full bg-amber-100 text-amber-800">${item.Jenis_Dokumen || '-'}</span></td>
+          <td class="p-3 font-medium text-slate-800">${item.Judul_Dokumen || '-'}</td>
+          <td class="p-3 text-slate-600">${item.Tahun || '-'}</td>
+          <td class="p-3 text-center">
+            ${item.Tautan_File ? `<a href="${item.Tautan_File}" target="_blank" class="inline-block bg-kemenag-main text-white text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-kemenag-dark">Unduh</a>` : '-'}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function filterDokPPID() {
+      const q = document.getElementById('search-dokppid').value.toLowerCase();
+      const jenis = document.getElementById('filter-jenis-dokppid').value;
+      const filtered = dataDokPPIDCache.filter(item => {
+        const matchText = (item.Judul_Dokumen || '').toLowerCase().includes(q);
+        const matchJenis = !jenis || item.Jenis_Dokumen === jenis;
+        return matchText && matchJenis;
+      });
+      renderTabelDokPPID(filtered);
+    }
+
+    // 2. KIRIM PERMOHONAN INFORMASI
     async function kirimPermohonan(e) {
       e.preventDefault();
       const btn = document.getElementById('btn-submit-permohonan');
@@ -489,10 +577,7 @@
       }
 
       try {
-        const res = await fetch(GAS_URL, {
-          method: 'POST',
-          body: JSON.stringify(payload)
-        });
+        const res = await fetch(GAS_URL, { method: 'POST', body: JSON.stringify(payload) });
         const json = await res.json();
         if (json.status === 'success') {
           alert(`Permohonan berhasil dikirim!\nSimpan Nomor Registrasi Anda: ${json.no_registrasi}`);
@@ -521,10 +606,7 @@
       payload.action = 'submitKeberatan';
 
       try {
-        const res = await fetch(GAS_URL, {
-          method: 'POST',
-          body: JSON.stringify(payload)
-        });
+        const res = await fetch(GAS_URL, { method: 'POST', body: JSON.stringify(payload) });
         const json = await res.json();
         if (json.status === 'success') {
           alert(`Pengajuan keberatan tercatat!\nNomor Registrasi Keberatan: ${json.no_registrasi}`);
