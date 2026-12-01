@@ -31,27 +31,87 @@
       </a>
 
       <!-- Menu Navigasi Desktop -->
-      <nav class="hidden md:flex items-center gap-5 text-sm font-semibold text-slate-700">
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-semibold text-slate-700">
         <a href="#" class="bg-kemenag-main text-white px-4 py-2 rounded-lg">Beranda</a>
         <button onclick="openModal('modal-profil')" class="hover:text-kemenag-dark transition">Profil PPID</button>
-        <div class="relative group">
-          <button class="hover:text-kemenag-dark transition flex items-center gap-1">Layanan ▾</button>
-          <div class="absolute left-0 mt-2 w-56 bg-white rounded-xl shadow-lg border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all p-2">
-            <button onclick="openModal('modal-dip')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-emerald-50 text-slate-700">Daftar Informasi Publik</button>
-            <button onclick="openModal('modal-permohonan')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-emerald-50 text-slate-700">Permohonan Informasi</button>
-            <button onclick="openModal('modal-keberatan')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-emerald-50 text-slate-700">Pengajuan Keberatan</button>
+
+        <!-- MENU BARU: DAFTAR INFORMASI PUBLIK + SUBMENU -->
+        <div class="relative group py-2">
+          <button onclick="bukaDIPKategori('')" class="hover:text-kemenag-dark transition flex items-center gap-1">
+            Daftar Informasi Publik <span class="text-xs">▾</span>
+          </button>
+          <div class="absolute left-0 top-full w-64 bg-white rounded-xl shadow-lg border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all p-2 z-50">
+            <button onclick="bukaDIPKategori('')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-emerald-50 text-slate-700 font-semibold border-b border-slate-100 mb-1">
+              Semua Daftar Informasi (DIP)
+            </button>
+            <button onclick="bukaDIPKategori('Informasi Berkala')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-emerald-50 text-slate-700 flex items-center justify-between">
+              <span>Informasi Berkala</span>
+              <span class="text-xs text-emerald-600">›</span>
+            </button>
+            <button onclick="bukaDIPKategori('Informasi Serta-Merta')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-emerald-50 text-slate-700 flex items-center justify-between">
+              <span>Informasi Serta-Merta</span>
+              <span class="text-xs text-emerald-600">›</span>
+            </button>
+            <button onclick="bukaDIPKategori('Informasi Setiap Saat')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-emerald-50 text-slate-700 flex items-center justify-between">
+              <span>Informasi Setiap Saat</span>
+              <span class="text-xs text-emerald-600">›</span>
+            </button>
           </div>
         </div>
+
+        <!-- Menu Layanan -->
+        <div class="relative group py-2">
+          <button class="hover:text-kemenag-dark transition flex items-center gap-1">
+            Layanan <span class="text-xs">▾</span>
+          </button>
+          <div class="absolute left-0 top-full w-56 bg-white rounded-xl shadow-lg border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all p-2 z-50">
+            <button onclick="openModal('modal-permohonan')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-emerald-50 text-slate-700">Permohonan Informasi</button>
+            <button onclick="openModal('modal-keberatan')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-emerald-50 text-slate-700">Pengajuan Keberatan</button>
+            <button onclick="openModal('modal-status')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-emerald-50 text-slate-700">Lacak Status Tiket</button>
+          </div>
+        </div>
+
         <button onclick="openModal('modal-dokumen-ppid')" class="hover:text-kemenag-dark transition">Dokumen PPID</button>
         <button onclick="openModal('modal-regulasi')" class="hover:text-kemenag-dark transition">Regulasi</button>
         <a href="#kontak" class="hover:text-kemenag-dark transition">Kontak</a>
       </nav>
 
-      <!-- Tombol Cek Status -->
-      <button onclick="openModal('modal-status')" class="border-2 border-[#146C38] text-[#146C38] hover:bg-[#146C38] hover:text-white font-bold text-sm px-4 py-2 rounded-xl flex items-center gap-2 transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-        Cek Status
-      </button>
+      <!-- Tombol Cek Status & Toggle Menu Mobile -->
+      <div class="flex items-center gap-2">
+        <button onclick="openModal('modal-status')" class="border-2 border-[#146C38] text-[#146C38] hover:bg-[#146C38] hover:text-white font-bold text-xs sm:text-sm px-3 sm:px-4 py-2 rounded-xl flex items-center gap-2 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <span>Cek Status</span>
+        </button>
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl border text-slate-700 hover:bg-slate-100" aria-label="Buka Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- MENU DROPDOWN MOBILE (DENGAN SUBMENU DIP) -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 py-4 space-y-2 text-sm font-semibold text-slate-700 shadow-lg">
+      <a href="#" class="block px-3 py-2 rounded-lg bg-emerald-50 text-kemenag-dark">Beranda</a>
+      <button onclick="openModal('modal-profil'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-50">Profil PPID</button>
+      
+      <!-- Submenu DIP Mobile -->
+      <div class="border rounded-xl p-2 bg-slate-50/70">
+        <button onclick="document.getElementById('mobile-sub-dip').classList.toggle('hidden')" class="w-full flex items-center justify-between px-2 py-1.5 text-kemenag-dark font-bold">
+          <span>Daftar Informasi Publik</span>
+          <span>▾</span>
+        </button>
+        <div id="mobile-sub-dip" class="mt-1 pl-3 space-y-1 border-l-2 border-emerald-200 text-xs">
+          <button onclick="bukaDIPKategori(''); toggleMobileMenu()" class="block w-full text-left py-1.5 px-2 rounded hover:bg-emerald-50">Semua Informasi (DIP)</button>
+          <button onclick="bukaDIPKategori('Informasi Berkala'); toggleMobileMenu()" class="block w-full text-left py-1.5 px-2 rounded hover:bg-emerald-50">Informasi Berkala</button>
+          <button onclick="bukaDIPKategori('Informasi Serta-Merta'); toggleMobileMenu()" class="block w-full text-left py-1.5 px-2 rounded hover:bg-emerald-50">Informasi Serta-Merta</button>
+          <button onclick="bukaDIPKategori('Informasi Setiap Saat'); toggleMobileMenu()" class="block w-full text-left py-1.5 px-2 rounded hover:bg-emerald-50">Informasi Setiap Saat</button>
+        </div>
+      </div>
+
+      <button onclick="openModal('modal-permohonan'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-50">Permohonan Informasi</button>
+      <button onclick="openModal('modal-keberatan'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-50">Pengajuan Keberatan</button>
+      <button onclick="openModal('modal-dokumen-ppid'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-50">Dokumen PPID</button>
+      <button onclick="openModal('modal-regulasi'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-50">Regulasi</button>
+      <a href="#kontak" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-50">Kontak</a>
     </div>
   </header>
 
@@ -102,7 +162,7 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
       
       <!-- Kartu 1: Daftar Informasi Publik -->
-      <button onclick="openModal('modal-dip')" class="group bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all border-b-4 border-[#146C38] flex items-center justify-between text-left">
+      <button onclick="bukaDIPKategori('')" class="group bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all border-b-4 border-[#146C38] flex items-center justify-between text-left">
         <div class="flex items-center gap-4">
           <div class="w-14 h-14 rounded-full bg-emerald-50 text-[#146C38] flex items-center justify-center shrink-0 group-hover:bg-[#146C38] group-hover:text-white transition">
             <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
@@ -145,17 +205,6 @@
         <span class="text-[#146C38] font-bold text-xl group-hover:translate-x-1 transition">›</span>
       </button>
 
-    </div>
-
-    <!-- Menu Cepat Mobile -->
-    <div class="mt-6 flex flex-wrap md:hidden justify-center gap-3 text-xs font-semibold text-kemenag-dark">
-      <button onclick="openModal('modal-profil')" class="underline">Profil PPID</button>
-      <span>•</span>
-      <button onclick="openModal('modal-dokumen-ppid')" class="underline">Dokumen PPID</button>
-      <span>•</span>
-      <button onclick="openModal('modal-regulasi')" class="underline">Regulasi</button>
-      <span>•</span>
-      <a href="admin.html" class="underline">Login Petugas</a>
     </div>
   </main>
 
@@ -212,10 +261,18 @@
   <div id="modal-dip" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-2xl">
       <div class="p-5 border-b flex justify-between items-center bg-kemenag-dark text-white rounded-t-2xl">
-        <h3 class="font-bold text-lg">Daftar Informasi Publik (DIP)</h3>
+        <h3 id="judul-modal-dip" class="font-bold text-lg">Daftar Informasi Publik (DIP)</h3>
         <button onclick="closeModal('modal-dip')" class="text-white hover:text-amber-300 text-2xl leading-none">&times;</button>
       </div>
       <div class="p-5 space-y-4 overflow-y-auto">
+        <!-- Tab Pintasan Kategori di Dalam Modal -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="bukaDIPKategori('')" id="pill-dip-all" class="px-3 py-1.5 rounded-full text-xs font-bold bg-kemenag-main text-white">Semua</button>
+          <button onclick="bukaDIPKategori('Informasi Berkala')" id="pill-dip-berkala" class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-emerald-50">Informasi Berkala</button>
+          <button onclick="bukaDIPKategori('Informasi Serta-Merta')" id="pill-dip-sertamerta" class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-emerald-50">Informasi Serta-Merta</button>
+          <button onclick="bukaDIPKategori('Informasi Setiap Saat')" id="pill-dip-setiapsaat" class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-emerald-50">Informasi Setiap Saat</button>
+        </div>
+
         <div class="flex flex-col sm:flex-row gap-3">
           <input type="text" id="search-dip" onkeyup="filterDIP()" placeholder="Cari judul informasi atau unit kerja..." class="flex-1 border rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-emerald-600">
           <select id="filter-kategori" onchange="filterDIP()" class="border rounded-xl px-4 py-2 text-sm bg-white">
@@ -245,7 +302,7 @@
     </div>
   </div>
 
-  <!-- 1B. MODAL DOKUMEN PPID (BARU) -->
+  <!-- 1B. MODAL DOKUMEN PPID -->
   <div id="modal-dokumen-ppid" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-2xl">
       <div class="p-5 border-b flex justify-between items-center bg-kemenag-dark text-white rounded-t-2xl">
@@ -445,6 +502,10 @@
     let dataDIPCache = [];
     let dataDokPPIDCache = [];
 
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
     function openModal(id) {
       document.getElementById(id).classList.remove('hidden');
       document.getElementById(id).classList.add('flex');
@@ -461,6 +522,38 @@
       document.getElementById(id).classList.remove('flex');
     }
 
+    // FUNGSI BUKA DIP BERDASARKAN SUBMENU KATEGORI
+    async function bukaDIPKategori(kategori) {
+      openModal('modal-dip');
+      document.getElementById('filter-kategori').value = kategori;
+      document.getElementById('judul-modal-dip').textContent = kategori
+        ? `Daftar Informasi Publik — ${kategori}`
+        : 'Daftar Informasi Publik (DIP)';
+
+      // Perbarui status tombol pill aktif
+      const pills = {
+        '': 'pill-dip-all',
+        'Informasi Berkala': 'pill-dip-berkala',
+        'Informasi Serta-Merta': 'pill-dip-sertamerta',
+        'Informasi Setiap Saat': 'pill-dip-setiapsaat'
+      };
+      Object.entries(pills).forEach(([key, btnId]) => {
+        const el = document.getElementById(btnId);
+        if (key === kategori) {
+          el.classList.remove('bg-slate-100', 'text-slate-700');
+          el.classList.add('bg-kemenag-main', 'text-white');
+        } else {
+          el.classList.remove('bg-kemenag-main', 'text-white');
+          el.classList.add('bg-slate-100', 'text-slate-700');
+        }
+      });
+
+      if (dataDIPCache.length === 0) {
+        await loadDataDIP();
+      }
+      filterDIP();
+    }
+
     // 1A. AMBIL DATA DIP
     async function loadDataDIP() {
       const tbody = document.getElementById('tabel-dip-body');
@@ -469,7 +562,7 @@
         const json = await res.json();
         if (json.status === 'success') {
           dataDIPCache = json.data;
-          renderTabelDIP(dataDIPCache);
+          filterDIP();
         }
       } catch (err) {
         tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-red-500">Gagal memuat data. Periksa koneksi atau deployment GAS.</td></tr>`;
@@ -479,7 +572,7 @@
     function renderTabelDIP(list) {
       const tbody = document.getElementById('tabel-dip-body');
       if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-500">Belum ada dokumen informasi publik.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-500">Belum ada dokumen pada kategori ini.</td></tr>`;
         return;
       }
       tbody.innerHTML = list.map(item => `
@@ -506,7 +599,7 @@
       renderTabelDIP(filtered);
     }
 
-    // 1B. AMBIL DATA DOKUMEN PPID (BARU)
+    // 1B. AMBIL DATA DOKUMEN PPID
     async function loadDataDokPPID() {
       const tbody = document.getElementById('tabel-dokppid-body');
       try {
