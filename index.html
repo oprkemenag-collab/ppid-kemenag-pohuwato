@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PPID Kementerian Agama Kabupaten Pohuwato</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .bg-kemenag-dark { background-color: #0B5E2B; }
+    .bg-kemenag-main { background-color: #146C38; }
+    .text-kemenag-dark { color: #0B5E2B; }
+    .bg-kemenag-gold { background-color: #F5C518; }
+    .border-kemenag-gold { border-color: #F5C518; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+  <!-- NAVBAR -->
+  <header class="bg-white shadow-sm sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logo & Identitas -->
+      <a href="#" class="flex items-center gap-3">
+        <img src="assets/logo-kemenag.png" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Kementerian_Agama_new_logo.png/600px-Kementerian_Agama_new_logo.png'" alt="Logo Kemenag" class="h-12 w-auto">
+        <div class="border-l-2 border-slate-200 pl-3">
+          <div class="text-xl font-extrabold text-kemenag-dark leading-none">PPID</div>
+          <div class="text-xs font-bold text-slate-800 tracking-wide">KEMENTERIAN AGAMA</div>
+          <div class="text-xs font-bold text-slate-800 tracking-wide">KABUPATEN POHUWATO</div>
+          <div class="text-[10px] text-slate-500">Pejabat Pengelola Informasi dan Dokumentasi</div>
+        </div>
+      </a>
+
+      <!-- Menu Navigasi Desktop -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-700">
+        <a href="#" class="bg-kemenag-main text-white px-4 py-2 rounded-lg">Beranda</a>
+        <a href="#profil" onclick="openModal('modal-profil')" class="hover:text-kemenag-dark transition">Profil PPID</a>
+        <div class="relative group">
+          <button class="hover:text-kemenag-dark transition flex items-center gap-1">Layanan ▾</button>
+          <div class="absolute left-0 mt-2 w-56 bg-white rounded-xl shadow-lg border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all p-2">
+            <button onclick="openModal('modal-dip')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-emerald-50 text-slate-700">Daftar Informasi Publik</button>
+            <button onclick="openModal('modal-permohonan')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-emerald-50 text-slate-700">Permohonan Informasi</button>
+            <button onclick="openModal('modal-keberatan')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-emerald-50 text-slate-700">Pengajuan Keberatan</button>
+          </div>
+        </div>
+        <a href="#regulasi" onclick="openModal('modal-regulasi')" class="hover:text-kemenag-dark transition">Regulasi</a>
+        <a href="#kontak" class="hover:text-kemenag-dark transition">Kontak</a>
+      </nav>
+
+      <!-- Tombol Cek Status -->
+      <button onclick="openModal('modal-status')" class="border-2 border-[#146C38] text-[#146C38] hover:bg-[#146C38] hover:text-white font-bold text-sm px-4 py-2 rounded-xl flex items-center gap-2 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        Cek Status
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section class="relative bg-gradient-to-r from-emerald-50 via-white to-sky-50 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 lg:py-16 grid lg:grid-cols-12 gap-8 items-center relative z-10">
+      <!-- Teks Kiri -->
+      <div class="lg:col-span-6 space-y-5">
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight">
+          Hak Anda untuk Tahu,<br>
+          <span class="inline-block bg-kemenag-gold text-slate-900 px-3 py-1 rounded-xl mt-1 shadow-sm">
+            Kami Siap Melayani
+          </span>
+        </h1>
+        <p class="text-slate-600 text-base sm:text-lg max-w-lg leading-relaxed">
+          Layanan informasi publik yang transparan, akuntabel, dan mudah diakses di lingkungan Kementerian Agama Kabupaten Pohuwato.
+        </p>
+        <div class="w-16 h-1.5 bg-kemenag-main rounded-full"></div>
+      </div>
+
+      <!-- Foto Gedung Kanan -->
+      <div class="lg:col-span-6">
+        <div class="rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-white">
+          <img src="assets/gedung-kemenag.jpg" onerror="this.src='https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=1000&q=80'" alt="Kantor Kemenag Kabupaten Pohuwato" class="w-full h-64 sm:h-80 object-cover">
+        </div>
+      </div>
+    </div>
+
+    <!-- Dekorasi Gelombang Hijau & Kuning -->
+    <div class="w-full overflow-hidden leading-none -mt-10 relative z-20">
+      <svg viewBox="0 0 1440 90" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-12 sm:h-16 preserve-3d">
+        <path d="M0 20C360 80 1080 0 1440 40V90H0V20Z" fill="#F5C518"/>
+        <path d="M0 35C420 95 1020 15 1440 50V90H0V35Z" fill="#0B5E2B"/>
+        <path d="M0 60C480 95 960 45 1440 70V90H0V60Z" fill="#F8FAFC"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 4 KARTU LAYANAN UTAMA -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow relative z-30">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      
+      <!-- Kartu 1: Daftar Informasi Publik -->
+      <button onclick="openModal('modal-dip')" class="group bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all border-b-4 border-[#146C38] flex items-center justify-between text-left">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-full bg-emerald-50 text-[#146C38] flex items-center justify-center shrink-0 group-hover:bg-[#146C38] group-hover:text-white transition">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+          </div>
+          <span class="font-bold text-slate-800 text-base leading-snug">Daftar Informasi Publik</span>
+        </div>
+        <span class="text-[#146C38] font-bold text-xl group-hover:translate-x-1 transition">›</span>
+      </button>
+
+      <!-- Kartu 2: Permohonan Informasi -->
+      <button onclick="openModal('modal-permohonan')" class="group bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all border-b-4 border-[#F5C518] flex items-center justify-between text-left">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-full bg-emerald-50 text-[#146C38] flex items-center justify-center shrink-0 group-hover:bg-[#146C38] group-hover:text-white transition">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+          </div>
+          <span class="font-bold text-slate-800 text-base leading-snug">Permohonan Informasi</span>
+        </div>
+        <span class="text-[#146C38] font-bold text-xl group-hover:translate-x-1 transition">›</span>
+      </button>
+
+      <!-- Kartu 3: Pengajuan Keberatan -->
+      <button onclick="openModal('modal-keberatan')" class="group bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all border-b-4 border-[#146C38] flex items-center justify-between text-left">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-full bg-emerald-50 text-[#146C38] flex items-center justify-center shrink-0 group-hover:bg-[#146C38] group-hover:text-white transition">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg>
+          </div>
+          <span class="font-bold text-slate-800 text-base leading-snug">Pengajuan Keberatan</span>
+        </div>
+        <span class="text-[#146C38] font-bold text-xl group-hover:translate-x-1 transition">›</span>
+      </button>
+
+      <!-- Kartu 4: Cek Status Permohonan -->
+      <button onclick="openModal('modal-status')" class="group bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all border-b-4 border-[#F5C518] flex items-center justify-between text-left">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-full bg-emerald-50 text-[#146C38] flex items-center justify-center shrink-0 group-hover:bg-[#146C38] group-hover:text-white transition">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+          <span class="font-bold text-slate-800 text-base leading-snug">Cek Status Permohonan</span>
+        </div>
+        <span class="text-[#146C38] font-bold text-xl group-hover:translate-x-1 transition">›</span>
+      </button>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="kontak" class="mt-12">
+    <div class="w-full overflow-hidden leading-none">
+      <svg viewBox="0 0 1440 45" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-8">
+        <path d="M0 30C480 0 960 45 1440 15V45H0V30Z" fill="#0B5E2B"/>
+      </svg>
+    </div>
+    <div class="bg-kemenag-dark text-white py-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+        <!-- Identitas Footer -->
+        <div class="flex items-center gap-3">
+          <img src="assets/logo-kemenag.png" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Kementerian_Agama_new_logo.png/600px-Kementerian_Agama_new_logo.png'" alt="Logo Kemenag" class="h-12 w-auto">
+          <div>
+            <div class="text-lg font-extrabold text-kemenag-gold leading-none">PPID</div>
+            <div class="text-xs font-bold">KEMENTERIAN AGAMA</div>
+            <div class="text-xs font-bold">KABUPATEN POHUWATO</div>
+            <div class="text-[10px] text-emerald-200">Pejabat Pengelola Informasi dan Dokumentasi</div>
+          </div>
+        </div>
+
+        <!-- Alamat -->
+        <div class="flex items-start gap-3 text-sm text-emerald-50">
+          <span class="text-kemenag-gold text-lg">📍</span>
+          <div>
+            <p class="font-semibold">Kantor Kementerian Agama Kabupaten Pohuwato</p>
+            <p>Jl. Trans Sulawesi, Kec. Marisa, Kab. Pohuwato, Prov. Gorontalo</p>
+          </div>
+        </div>
+
+        <!-- Kontak Digital -->
+        <div class="space-y-2 text-sm text-emerald-50">
+          <div class="flex items-center gap-3">
+            <span class="text-kemenag-gold">✉️</span>
+            <span>ppid@pohuwato.kemenag.go.id</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-kemenag-gold">🌐</span>
+            <span>https://pohuwato.kemenag.go.id/ppid</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL-MODAL INTERAKTIF ================= -->
+
+  <!-- 1. MODAL DAFTAR INFORMASI PUBLIK (DIP) -->
+  <div id="modal-dip" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+      <div class="p-5 border-b flex justify-between items-center bg-kemenag-dark text-white rounded-t-2xl">
+        <h3 class="font-bold text-lg">Daftar Informasi Publik (DIP)</h3>
+        <button onclick="closeModal('modal-dip')" class="text-white hover:text-amber-300 text-2xl leading-none">&times;</button>
+      </div>
+      <div class="p-5 space-y-4 overflow-y-auto">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input type="text" id="search-dip" onkeyup="filterDIP()" placeholder="Cari judul informasi atau unit kerja..." class="flex-1 border rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-emerald-600">
+          <select id="filter-kategori" onchange="filterDIP()" class="border rounded-xl px-4 py-2 text-sm bg-white">
+            <option value="">Semua Kategori</option>
+            <option value="Informasi Berkala">Informasi Berkala</option>
+            <option value="Informasi Serta-Merta">Informasi Serta-Merta</option>
+            <option value="Informasi Setiap Saat">Informasi Setiap Saat</option>
+          </select>
+        </div>
+        <div class="overflow-x-auto border rounded-xl">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-emerald-50 text-kemenag-dark font-bold">
+              <tr>
+                <th class="p-3">Kategori</th>
+                <th class="p-3">Judul Informasi</th>
+                <th class="p-3">Unit Kerja</th>
+                <th class="p-3">Tahun</th>
+                <th class="p-3 text-center">Dokumen</th>
+              </tr>
+            </thead>
+            <tbody id="tabel-dip-body" class="divide-y">
+              <tr><td colspan="5" class="p-6 text-center text-slate-500">Memuat data dari server...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. MODAL FORM PERMOHONAN INFORMASI -->
+  <div id="modal-permohonan" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl">
+      <div class="p-5 border-b flex justify-between items-center bg-kemenag-dark text-white rounded-t-2xl">
+        <h3 class="font-bold text-lg">Formulir Permohonan Informasi</h3>
+        <button onclick="closeModal('modal-permohonan')" class="text-white hover:text-amber-300 text-2xl leading-none">&times;</button>
+      </div>
+      <form id="form-permohonan" onsubmit="kirimPermohonan(event)" class="p-5 space-y-3 overflow-y-auto text-sm">
+        <div>
+          <label class="font-semibold block mb-1">Nama Lengkap Pemohon *</label>
+          <input type="text" name="nama" required class="w-full border rounded-xl px-3 py-2">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="font-semibold block mb-1">NIK (16 Digit) *</label>
+            <input type="text" name="nik" required maxlength="16" class="w-full border rounded-xl px-3 py-2">
+          </div>
+          <div>
+            <label class="font-semibold block mb-1">No. HP / WhatsApp *</label>
+            <input type="tel" name="no_hp" required class="w-full border rounded-xl px-3 py-2">
+          </div>
+        </div>
+        <div>
+          <label class="font-semibold block mb-1">Alamat Email *</label>
+          <input type="email" name="email" required class="w-full border rounded-xl px-3 py-2">
+        </div>
+        <div>
+          <label class="font-semibold block mb-1">Rincian Informasi yang Dibutuhkan *</label>
+          <textarea name="rincian" rows="3" required class="w-full border rounded-xl px-3 py-2"></textarea>
+        </div>
+        <div>
+          <label class="font-semibold block mb-1">Tujuan Penggunaan Informasi *</label>
+          <input type="text" name="tujuan" required class="w-full border rounded-xl px-3 py-2">
+        </div>
+        <div>
+          <label class="font-semibold block mb-1">Unggah Scan/Foto KTP (JPG/PNG/PDF, Maks 2MB) *</label>
+          <input type="file" id="file-ktp" accept=".jpg,.jpeg,.png,.pdf" required class="w-full border rounded-xl px-3 py-1.5 text-xs">
+        </div>
+        <button type="submit" id="btn-submit-permohonan" class="w-full bg-kemenag-main hover:bg-kemenag-dark text-white font-bold py-3 rounded-xl transition mt-2">
+          Kirim Permohonan Informasi
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. MODAL PENGAJUAN KEBERATAN -->
+  <div id="modal-keberatan" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl">
+      <div class="p-5 border-b flex justify-between items-center bg-kemenag-dark text-white rounded-t-2xl">
+        <h3 class="font-bold text-lg">Formulir Pengajuan Keberatan</h3>
+        <button onclick="closeModal('modal-keberatan')" class="text-white hover:text-amber-300 text-2xl leading-none">&times;</button>
+      </div>
+      <form id="form-keberatan" onsubmit="kirimKeberatan(event)" class="p-5 space-y-3 overflow-y-auto text-sm">
+        <div>
+          <label class="font-semibold block mb-1">Nomor Registrasi Permohonan Sebelumnya *</label>
+          <input type="text" name="no_reg_asal" placeholder="Contoh: PPID-PHW-2026-001" required class="w-full border rounded-xl px-3 py-2">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="font-semibold block mb-1">Nama Pemohon *</label>
+            <input type="text" name="nama" required class="w-full border rounded-xl px-3 py-2">
+          </div>
+          <div>
+            <label class="font-semibold block mb-1">No. HP / WhatsApp *</label>
+            <input type="tel" name="no_hp" required class="w-full border rounded-xl px-3 py-2">
+          </div>
+        </div>
+        <div>
+          <label class="font-semibold block mb-1">Alasan Pengajuan Keberatan *</label>
+          <select name="alasan" required class="w-full border rounded-xl px-3 py-2 bg-white">
+            <option value="Penolakan atas permohonan informasi">Penolakan atas permohonan informasi</option>
+            <option value="Tidak disediakannya informasi berkala">Tidak disediakannya informasi berkala</option>
+            <option value="Tidak ditanggapinya permohonan informasi">Tidak ditanggapinya permohonan informasi</option>
+            <option value="Permohonan ditanggapi tidak sebagaimana diminta">Permohonan ditanggapi tidak sebagaimana diminta</option>
+            <option value="Penyampaian informasi melebihi jangka waktu">Penyampaian informasi melebihi jangka waktu</option>
+          </select>
+        </div>
+        <div>
+          <label class="font-semibold block mb-1">Kasus Posisi / Uraian Keberatan *</label>
+          <textarea name="kasus_posisi" rows="3" required class="w-full border rounded-xl px-3 py-2"></textarea>
+        </div>
+        <button type="submit" id="btn-submit-keberatan" class="w-full bg-kemenag-main hover:bg-kemenag-dark text-white font-bold py-3 rounded-xl transition">
+          Kirim Pengajuan Keberatan
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. MODAL CEK STATUS PERMOHONAN -->
+  <div id="modal-status" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl">
+      <div class="p-5 border-b flex justify-between items-center bg-kemenag-dark text-white rounded-t-2xl">
+        <h3 class="font-bold text-lg">Lacak Status Permohonan</h3>
+        <button onclick="closeModal('modal-status')" class="text-white hover:text-amber-300 text-2xl leading-none">&times;</button>
+      </div>
+      <div class="p-5 space-y-4 text-sm">
+        <div class="flex gap-2">
+          <input type="text" id="input-tiket" placeholder="Masukkan No. Registrasi (misal: PPID-PHW-2026-001)" class="flex-1 border rounded-xl px-3 py-2 uppercase">
+          <button onclick="cekStatusTiket()" id="btn-cek-tiket" class="bg-kemenag-main text-white font-bold px-4 py-2 rounded-xl hover:bg-kemenag-dark">Cari</button>
+        </div>
+        <div id="hasil-status" class="hidden border rounded-xl p-4 bg-slate-50 space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT INTEGRASI GOOGLE APPS SCRIPT -->
+  <script>
+    // GANTI URL DI BAWAH INI DENGAN URL WEB APP GAS ANDA (/exec)
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbzICiCpl9CjR59B1LwcoRHO7V8_uorQPgTQILwzz6kRvDd6EPB8xtxnM5dXrioFmx_j/exec';
+    let dataDIPCache = [];
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      document.getElementById(id).classList.add('flex');
+      if (id === 'modal-dip' && dataDIPCache.length === 0) {
+        loadDataDIP();
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      document.getElementById(id).classList.remove('flex');
+    }
+
+    // 1. AMBIL DATA DIP DARI GOOGLE SHEETS
+    async function loadDataDIP() {
+      const tbody = document.getElementById('tabel-dip-body');
+      try {
+        const res = await fetch(`${GAS_URL}?action=getDIP`);
+        const json = await res.json();
+        if (json.status === 'success') {
+          dataDIPCache = json.data;
+          renderTabelDIP(dataDIPCache);
+        }
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-red-500">Gagal memuat data. Pastikan URL GAS sudah benar.</td></tr>`;
+      }
+    }
+
+    function renderTabelDIP(list) {
+      const tbody = document.getElementById('tabel-dip-body');
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-500">Belum ada dokumen informasi publik.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map(item => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-3"><span class="px-2 py-1 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-800">${item.Kategori || '-'}</span></td>
+          <td class="p-3 font-medium text-slate-800">${item.Judul_Informasi || '-'}</td>
+          <td class="p-3 text-slate-600">${item.Unit_Kerja || '-'}</td>
+          <td class="p-3 text-slate-600">${item.Tahun || '-'}</td>
+          <td class="p-3 text-center">
+            ${item.Tautan_File ? `<a href="${item.Tautan_File}" target="_blank" class="inline-block bg-kemenag-main text-white text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-kemenag-dark">Unduh</a>` : '-'}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function filterDIP() {
+      const q = document.getElementById('search-dip').value.toLowerCase();
+      const kat = document.getElementById('filter-kategori').value;
+      const filtered = dataDIPCache.filter(item => {
+        const matchText = (item.Judul_Informasi || '').toLowerCase().includes(q) || (item.Unit_Kerja || '').toLowerCase().includes(q);
+        const matchKat = !kat || item.Kategori === kat;
+        return matchText && matchKat;
+      });
+      renderTabelDIP(filtered);
+    }
+
+    // 2. KIRIM PERMOHONAN INFORMASI + UPLOAD KTP
+    async function kirimPermohonan(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-submit-permohonan');
+      const fileInput = document.getElementById('file-ktp');
+      const file = fileInput.files[0];
+
+      if (file && file.size > 2 * 1024 * 1024) {
+        alert('Ukuran file KTP maksimal 2MB.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Mengunggah berkas & mengirim...';
+
+      const formData = new FormData(e.target);
+      const payload = Object.fromEntries(formData.entries());
+      payload.action = 'submitPermohonan';
+
+      if (file) {
+        const base64 = await toBase64(file);
+        payload.fileBase64 = base64.split(',')[1];
+        payload.fileName = file.name;
+        payload.fileMime = file.type;
+      }
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (json.status === 'success') {
+          alert(`Permohonan berhasil dikirim!\nSimpan Nomor Registrasi Anda: ${json.no_registrasi}`);
+          e.target.reset();
+          closeModal('modal-permohonan');
+        } else {
+          alert('Terjadi kesalahan: ' + json.message);
+        }
+      } catch (err) {
+        alert('Gagal terhubung ke server.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Kirim Permohonan Informasi';
+      }
+    }
+
+    // 3. KIRIM PENGAJUAN KEBERATAN
+    async function kirimKeberatan(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-submit-keberatan');
+      btn.disabled = true;
+      btn.textContent = 'Mengirim...';
+
+      const formData = new FormData(e.target);
+      const payload = Object.fromEntries(formData.entries());
+      payload.action = 'submitKeberatan';
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (json.status === 'success') {
+          alert(`Pengajuan keberatan tercatat!\nNomor Registrasi Keberatan: ${json.no_registrasi}`);
+          e.target.reset();
+          closeModal('modal-keberatan');
+        } else {
+          alert('Gagal: ' + json.message);
+        }
+      } catch (err) {
+        alert('Gagal terhubung ke server.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Kirim Pengajuan Keberatan';
+      }
+    }
+
+    // 4. CEK STATUS TIKET
+    async function cekStatusTiket() {
+      const tiket = document.getElementById('input-tiket').value.trim();
+      const box = document.getElementById('hasil-status');
+      const btn = document.getElementById('btn-cek-tiket');
+      if (!tiket) return;
+
+      btn.disabled = true;
+      btn.textContent = '...';
+      box.classList.remove('hidden');
+      box.innerHTML = '<p class="text-slate-500">Mencari data...</p>';
+
+      try {
+        const res = await fetch(`${GAS_URL}?action=cekStatus&tiket=${encodeURIComponent(tiket)}`);
+        const json = await res.json();
+        if (json.status === 'success') {
+          const d = json.data;
+          box.innerHTML = `
+            <div class="flex justify-between items-center border-b pb-2">
+              <span class="font-bold text-kemenag-dark">${d.no_reg}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">${d.status_layanan}</span>
+            </div>
+            <p><span class="text-slate-500">Jenis:</span> <strong>${json.jenis}</strong></p>
+            <p><span class="text-slate-500">Tanggal:</span> ${d.tanggal}</p>
+            <p><span class="text-slate-500">Pemohon:</span> ${d.nama}</p>
+            <p><span class="text-slate-500">Keterangan:</span> ${d.keterangan}</p>
+            ${d.link_jawaban ? `<a href="${d.link_jawaban}" target="_blank" class="inline-block mt-2 bg-kemenag-main text-white text-xs font-bold px-3 py-2 rounded-lg">Unduh Dokumen Jawaban</a>` : ''}
+          `;
+        } else {
+          box.innerHTML = `<p class="text-red-600 font-medium">${json.message}</p>`;
+        }
+      } catch (err) {
+        box.innerHTML = `<p class="text-red-600">Terjadi kesalahan koneksi.</p>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Cari';
+      }
+    }
+
+    function toBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = error => reject(error);
+      });
+    }
+  </script>
+</body>
+</html>
