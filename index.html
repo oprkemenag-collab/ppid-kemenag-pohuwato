@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PPID Kementerian Agama Kabupaten Pohuwato</title>
+  <link rel="icon" type="image/png" href="assets/logo-ppid.png">
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -12,7 +13,6 @@
     .bg-kemenag-main { background-color: #146C38; }
     .text-kemenag-dark { color: #0B5E2B; }
     .bg-kemenag-gold { background-color: #F5C518; }
-    .border-kemenag-gold { border-color: #F5C518; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
@@ -22,19 +22,18 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
       <!-- Logo & Identitas -->
       <a href="#" class="flex items-center gap-3">
-        <img src="assets/logo-kemenag.png" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Kementerian_Agama_new_logo.png/600px-Kementerian_Agama_new_logo.png'" alt="Logo Kemenag" class="h-12 w-auto">
+        <img src="assets/logo-ppid.png" alt="Logo PPID Kemenag Pohuwato" class="h-14 w-14 object-contain drop-shadow-sm">
         <div class="border-l-2 border-slate-200 pl-3">
-          <div class="text-xl font-extrabold text-kemenag-dark leading-none">PPID</div>
-          <div class="text-xs font-bold text-slate-800 tracking-wide">KEMENTERIAN AGAMA</div>
-          <div class="text-xs font-bold text-slate-800 tracking-wide">KABUPATEN POHUWATO</div>
-          <div class="text-[10px] text-slate-500">Pejabat Pengelola Informasi dan Dokumentasi</div>
+          <div class="text-lg font-extrabold text-kemenag-dark leading-tight">PPID</div>
+          <div class="text-xs font-bold text-slate-800 tracking-wide">KEMENAG KAB. POHUWATO</div>
+          <div class="text-[10px] text-slate-500 hidden sm:block">Pejabat Pengelola Informasi dan Dokumentasi</div>
         </div>
       </a>
 
       <!-- Menu Navigasi Desktop -->
       <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-700">
         <a href="#" class="bg-kemenag-main text-white px-4 py-2 rounded-lg">Beranda</a>
-        <a href="#profil" onclick="openModal('modal-profil')" class="hover:text-kemenag-dark transition">Profil PPID</a>
+        <button onclick="openModal('modal-profil')" class="hover:text-kemenag-dark transition">Profil PPID</button>
         <div class="relative group">
           <button class="hover:text-kemenag-dark transition flex items-center gap-1">Layanan ▾</button>
           <div class="absolute left-0 mt-2 w-56 bg-white rounded-xl shadow-lg border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all p-2">
@@ -43,7 +42,7 @@
             <button onclick="openModal('modal-keberatan')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-emerald-50 text-slate-700">Pengajuan Keberatan</button>
           </div>
         </div>
-        <a href="#regulasi" onclick="openModal('modal-regulasi')" class="hover:text-kemenag-dark transition">Regulasi</a>
+        <button onclick="openModal('modal-regulasi')" class="hover:text-kemenag-dark transition">Regulasi</button>
         <a href="#kontak" class="hover:text-kemenag-dark transition">Kontak</a>
       </nav>
 
@@ -69,20 +68,27 @@
         <p class="text-slate-600 text-base sm:text-lg max-w-lg leading-relaxed">
           Layanan informasi publik yang transparan, akuntabel, dan mudah diakses di lingkungan Kementerian Agama Kabupaten Pohuwato.
         </p>
-        <div class="w-16 h-1.5 bg-kemenag-main rounded-full"></div>
+        <div class="flex items-center gap-3 pt-1">
+          <div class="w-16 h-1.5 bg-kemenag-main rounded-full"></div>
+          <button onclick="openModal('modal-profil')" class="text-xs font-bold text-kemenag-dark hover:underline">Tentang PPID →</button>
+        </div>
       </div>
 
       <!-- Foto Gedung Kanan -->
       <div class="lg:col-span-6">
-        <div class="rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-white">
-          <img src="assets/gedung-kemenag.jpg" onerror="this.src='https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=1000&q=80'" alt="Kantor Kemenag Kabupaten Pohuwato" class="w-full h-64 sm:h-80 object-cover">
+        <div class="relative rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-white group">
+          <img src="assets/depan-kantor.jpeg" alt="Kantor Kementerian Agama Kabupaten Pohuwato" class="w-full h-64 sm:h-80 object-cover object-center group-hover:scale-105 transition duration-500">
+          <div class="absolute bottom-3 left-3 right-3 bg-black/65 backdrop-blur-sm text-white px-4 py-2 rounded-xl flex items-center justify-between text-xs">
+            <span class="font-semibold">📍 Kantor Kemenag & PTSP Kab. Pohuwato</span>
+            <span class="bg-kemenag-gold text-slate-900 font-bold px-2 py-0.5 rounded-md">Marisa</span>
+          </div>
         </div>
       </div>
     </div>
 
     <!-- Dekorasi Gelombang Hijau & Kuning -->
     <div class="w-full overflow-hidden leading-none -mt-10 relative z-20">
-      <svg viewBox="0 0 1440 90" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-12 sm:h-16 preserve-3d">
+      <svg viewBox="0 0 1440 90" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-12 sm:h-16">
         <path d="M0 20C360 80 1080 0 1440 40V90H0V20Z" fill="#F5C518"/>
         <path d="M0 35C420 95 1020 15 1440 50V90H0V35Z" fill="#0B5E2B"/>
         <path d="M0 60C480 95 960 45 1440 70V90H0V60Z" fill="#F8FAFC"/>
@@ -139,6 +145,15 @@
       </button>
 
     </div>
+
+    <!-- Menu Cepat Mobile -->
+    <div class="mt-6 flex md:hidden justify-center gap-4 text-xs font-semibold text-kemenag-dark">
+      <button onclick="openModal('modal-profil')" class="underline">Profil PPID</button>
+      <span>•</span>
+      <button onclick="openModal('modal-regulasi')" class="underline">Regulasi KIP</button>
+      <span>•</span>
+      <a href="admin.html" class="underline">Login Petugas</a>
+    </div>
   </main>
 
   <!-- FOOTER -->
@@ -151,13 +166,13 @@
     <div class="bg-kemenag-dark text-white py-8">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
         <!-- Identitas Footer -->
-        <div class="flex items-center gap-3">
-          <img src="assets/logo-kemenag.png" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Kementerian_Agama_new_logo.png/600px-Kementerian_Agama_new_logo.png'" alt="Logo Kemenag" class="h-12 w-auto">
+        <div class="flex items-center gap-3.5">
+          <img src="assets/logo-ppid.png" alt="Logo PPID" class="h-16 w-16 object-contain bg-white rounded-full p-1 shadow">
           <div>
             <div class="text-lg font-extrabold text-kemenag-gold leading-none">PPID</div>
-            <div class="text-xs font-bold">KEMENTERIAN AGAMA</div>
+            <div class="text-xs font-bold mt-0.5">KEMENTERIAN AGAMA</div>
             <div class="text-xs font-bold">KABUPATEN POHUWATO</div>
-            <div class="text-[10px] text-emerald-200">Pejabat Pengelola Informasi dan Dokumentasi</div>
+            <div class="text-[10px] text-emerald-200 mt-0.5">Pejabat Pengelola Informasi dan Dokumentasi</div>
           </div>
         </div>
 
@@ -179,6 +194,9 @@
           <div class="flex items-center gap-3">
             <span class="text-kemenag-gold">🌐</span>
             <span>https://pohuwato.kemenag.go.id/ppid</span>
+          </div>
+          <div class="pt-1">
+            <a href="admin.html" class="text-[11px] text-emerald-300 hover:text-amber-300 underline">Portal Petugas PPID →</a>
           </div>
         </div>
       </div>
@@ -329,9 +347,60 @@
     </div>
   </div>
 
+  <!-- 5. MODAL PROFIL PPID -->
+  <div id="modal-profil" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+      <div class="p-5 border-b flex justify-between items-center bg-kemenag-dark text-white rounded-t-2xl">
+        <h3 class="font-bold text-lg">Profil PPID Kemenag Kabupaten Pohuwato</h3>
+        <button onclick="closeModal('modal-profil')" class="text-white hover:text-amber-300 text-2xl leading-none">&times;</button>
+      </div>
+      <div class="p-6 space-y-4 overflow-y-auto text-sm text-slate-700 leading-relaxed">
+        <p><strong>Pejabat Pengelola Informasi dan Dokumentasi (PPID)</strong> Kantor Kementerian Agama Kabupaten Pohuwato bertugas melaksanakan penyimpanan, pendokumentasian, penyediaan, dan pelayanan informasi publik di lingkungan Kantor Kementerian Agama Kabupaten Pohuwato sesuai amanat Undang-Undang Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik.</p>
+        <div class="bg-emerald-50 border-l-4 border-[#146C38] p-4 rounded-r-xl">
+          <h4 class="font-bold text-kemenag-dark mb-1">Maklumat Pelayanan Informasi Publik</h4>
+          <p class="text-xs">Kami berupaya memberikan pelayanan informasi publik yang cepat, tepat waktu, biaya ringan, dan cara sederhana sesuai standar operasional prosedur yang berlaku di Kementerian Agama Republik Indonesia.</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-900 mb-2">Jam Layanan Meja Informasi (PTSP):</h4>
+          <ul class="list-disc pl-5 space-y-1 text-xs">
+            <li><strong>Senin – Kamis:</strong> 08.00 – 16.00 WITA (Istirahat: 12.00 – 13.00 WITA)</li>
+            <li><strong>Jumat:</strong> 08.00 – 16.30 WITA (Istirahat: 11.30 – 13.00 WITA)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. MODAL REGULASI -->
+  <div id="modal-regulasi" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+      <div class="p-5 border-b flex justify-between items-center bg-kemenag-dark text-white rounded-t-2xl">
+        <h3 class="font-bold text-lg">Dasar Hukum & Regulasi Keterbukaan Informasi</h3>
+        <button onclick="closeModal('modal-regulasi')" class="text-white hover:text-amber-300 text-2xl leading-none">&times;</button>
+      </div>
+      <div class="p-6 space-y-3 overflow-y-auto text-sm text-slate-700">
+        <div class="p-3 border rounded-xl hover:bg-slate-50">
+          <div class="font-bold text-kemenag-dark">Undang-Undang Nomor 14 Tahun 2008</div>
+          <p class="text-xs text-slate-500">Tentang Keterbukaan Informasi Publik.</p>
+        </div>
+        <div class="p-3 border rounded-xl hover:bg-slate-50">
+          <div class="font-bold text-kemenag-dark">Peraturan Pemerintah Nomor 61 Tahun 2010</div>
+          <p class="text-xs text-slate-500">Tentang Pelaksanaan Undang-Undang Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik.</p>
+        </div>
+        <div class="p-3 border rounded-xl hover:bg-slate-50">
+          <div class="font-bold text-kemenag-dark">Peraturan Komisi Informasi (Perki) Nomor 1 Tahun 2021</div>
+          <p class="text-xs text-slate-500">Tentang Standar Layanan Informasi Publik.</p>
+        </div>
+        <div class="p-3 border rounded-xl hover:bg-slate-50">
+          <div class="font-bold text-kemenag-dark">KMA Nomor 200 Tahun 2012 / PMA Terkait PPID Kemenag</div>
+          <p class="text-xs text-slate-500">Pedoman Pelayanan Informasi Publik pada Kementerian Agama.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- SCRIPT INTEGRASI GOOGLE APPS SCRIPT -->
   <script>
-    // GANTI URL DI BAWAH INI DENGAN URL WEB APP GAS ANDA (/exec)
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbzICiCpl9CjR59B1LwcoRHO7V8_uorQPgTQILwzz6kRvDd6EPB8xtxnM5dXrioFmx_j/exec';
     let dataDIPCache = [];
 
@@ -359,7 +428,7 @@
           renderTabelDIP(dataDIPCache);
         }
       } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-red-500">Gagal memuat data. Pastikan URL GAS sudah benar.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-red-500">Gagal memuat data. Periksa koneksi atau deployment GAS.</td></tr>`;
       }
     }
 
