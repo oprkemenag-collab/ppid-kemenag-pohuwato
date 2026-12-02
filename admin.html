@@ -6,288 +6,286 @@
   <title>Panel Admin PPID - Kemenag Kab. Pohuwato</title>
   <link rel="icon" type="image/png" href="assets/logo-ppid.png">
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>body { font-family: 'Plus Jakarta Sans', sans-serif; }</style>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .bg-kemenag-dark { background-color: #0B5E2B; }
+    .bg-kemenag-main { background-color: #146C38; }
+    .text-kemenag-dark { color: #0B5E2B; }
+    .bg-kemenag-gold { background-color: #F5C518; }
+  </style>
 </head>
-<body class="bg-slate-100 text-slate-800 min-h-screen">
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
 
-  <!-- HALAMAN LOGIN -->
-  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-8 border-t-4 border-[#0B5E2B]">
-      <div class="text-center mb-6">
-        <img src="assets/logo-ppid.png" alt="Logo PPID" class="h-20 w-20 object-contain mx-auto mb-3">
-        <h1 class="text-xl font-bold text-[#0B5E2B]">Panel Admin PPID</h1>
+  <!-- LOGIN SCREEN -->
+  <div id="login-section" class="flex-grow flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-8 border-t-4 border-[#146C38]">
+      <div class="flex flex-col items-center text-center mb-6">
+        <img src="assets/logo-ppid.png" alt="Logo PPID" class="h-20 w-20 object-contain mb-3">
+        <h1 class="text-xl font-extrabold text-kemenag-dark">Portal Admin PPID</h1>
         <p class="text-xs text-slate-500">Kementerian Agama Kabupaten Pohuwato</p>
       </div>
       <form onsubmit="prosesLogin(event)" class="space-y-4 text-sm">
         <div>
           <label class="font-semibold block mb-1">Username</label>
-          <input type="text" id="username" required class="w-full border rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#0B5E2B]">
+          <input type="text" id="login-user" required class="w-full border rounded-xl px-4 py-2.5 focus:outline-none focus:border-[#146C38]">
         </div>
         <div>
           <label class="font-semibold block mb-1">Password</label>
-          <input type="password" id="password" required class="w-full border rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#0B5E2B]">
+          <input type="password" id="login-pass" required class="w-full border rounded-xl px-4 py-2.5 focus:outline-none focus:border-[#146C38]">
         </div>
-        <button type="submit" id="btn-login" class="w-full bg-[#0B5E2B] hover:bg-[#146C38] text-white font-bold py-3 rounded-xl transition">
+        <button type="submit" id="btn-login" class="w-full bg-kemenag-main hover:bg-kemenag-dark text-white font-bold py-3 rounded-xl transition">
           Masuk ke Dashboard
         </button>
       </form>
       <div class="mt-4 text-center">
-        <a href="index.html" class="text-xs text-slate-500 hover:text-[#0B5E2B]">← Kembali ke Beranda Publik</a>
+        <a href="index.html" class="text-xs text-slate-500 hover:text-kemenag-dark">← Kembali ke Halaman Publik</a>
       </div>
     </div>
   </div>
 
-  <!-- DASHBOARD UTAMA -->
-  <div id="dashboard-screen" class="hidden">
-    <header class="bg-[#0B5E2B] text-white shadow">
+  <!-- DASHBOARD ADMIN -->
+  <div id="dashboard-section" class="hidden flex-grow flex flex-col">
+    <!-- Topbar -->
+    <header class="bg-kemenag-dark text-white shadow-md">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <img src="assets/logo-ppid.png" alt="Logo" class="h-9 w-9 bg-white rounded-full p-0.5">
-          <span class="font-extrabold text-amber-400">PPID ADMIN</span>
-          <span class="text-xs bg-white/10 px-2.5 py-1 rounded-full" id="admin-badge">Petugas</span>
+          <img src="assets/logo-ppid.png" alt="Logo" class="h-10 w-10 bg-white rounded-full p-0.5">
+          <div>
+            <div class="font-bold text-sm leading-tight">Dashboard Admin PPID</div>
+            <div class="text-[11px] text-emerald-200" id="admin-greeting">Petugas Layanan Informasi</div>
+          </div>
         </div>
-        <div class="flex items-center gap-4 text-sm">
-          <a href="index.html" target="_blank" class="hover:text-amber-300">Lihat Web ↗</a>
-          <button onclick="logout()" class="bg-red-600 hover:bg-red-700 px-3 py-1.5 rounded-lg text-xs font-bold">Keluar</button>
+        <div class="flex items-center gap-3">
+          <a href="index.html" target="_blank" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg">Lihat Web ↗</a>
+          <button onclick="logoutAdmin()" class="text-xs bg-red-600 hover:bg-red-700 px-3 py-1.5 rounded-lg font-bold">Keluar</button>
         </div>
       </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full flex-grow space-y-6">
       <!-- Navigasi Tab -->
-      <div class="flex flex-wrap gap-2 border-b pb-3">
-        <button onclick="switchTab('tab-permohonan')" id="btn-tab-permohonan" class="tab-btn bg-[#0B5E2B] text-white px-4 py-2 rounded-xl text-sm font-bold">Permohonan Masuk</button>
-        <button onclick="switchTab('tab-keberatan')" id="btn-tab-keberatan" class="tab-btn bg-white text-slate-700 px-4 py-2 rounded-xl text-sm font-bold">Pengajuan Keberatan</button>
-        <button onclick="switchTab('tab-dip')" id="btn-tab-dip" class="tab-btn bg-white text-slate-700 px-4 py-2 rounded-xl text-sm font-bold">Kelola Daftar Informasi (DIP)</button>
-        <button onclick="switchTab('tab-dokppid')" id="btn-tab-dokppid" class="tab-btn bg-white text-slate-700 px-4 py-2 rounded-xl text-sm font-bold">Kelola Dokumen PPID</button>
+      <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+        <button onclick="switchTab('tab-tambah-dip')" id="btn-tab-tambah-dip" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-kemenag-main text-white">
+          + Input Informasi Publik (DIP)
+        </button>
+        <button onclick="switchTab('tab-kelola-dip')" id="btn-tab-kelola-dip" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border hover:bg-emerald-50">
+          Kelola Daftar DIP
+        </button>
+        <button onclick="switchTab('tab-permohonan')" id="btn-tab-permohonan" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border hover:bg-emerald-50">
+          Permohonan Masuk
+        </button>
+        <button onclick="switchTab('tab-keberatan')" id="btn-tab-keberatan" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border hover:bg-emerald-50">
+          Pengajuan Keberatan
+        </button>
+        <button onclick="switchTab('tab-dok-ppid')" id="btn-tab-dok-ppid" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border hover:bg-emerald-50">
+          Dokumen PPID
+        </button>
       </div>
 
-      <!-- TAB 1: DAFTAR PERMOHONAN -->
-      <section id="tab-permohonan" class="tab-content bg-white rounded-2xl shadow p-6">
-        <div class="flex justify-between items-center mb-4">
-          <h2 class="font-bold text-lg">Daftar Permohonan Informasi</h2>
-          <button onclick="muatDataAdmin()" class="text-xs bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg font-semibold">↻ Segarkan</button>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-sm text-left border-collapse">
-            <thead class="bg-slate-50 text-slate-600 border-b">
-              <tr>
-                <th class="p-3">No. Reg & Tanggal</th>
-                <th class="p-3">Pemohon</th>
-                <th class="p-3">Rincian Informasi</th>
-                <th class="p-3">Berkas KTP</th>
-                <th class="p-3">Status</th>
-                <th class="p-3 text-center">Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="tbody-permohonan" class="divide-y"></tbody>
-          </table>
-        </div>
-      </section>
+      <!-- TAB 1: INPUT INFORMASI PUBLIK (DIP) -->
+      <section id="tab-tambah-dip" class="bg-white rounded-2xl shadow-sm border p-6 max-w-3xl">
+        <h2 class="text-lg font-bold text-kemenag-dark mb-1">Tambah Daftar Informasi Publik (DIP)</h2>
+        <p class="text-xs text-slate-500 mb-5">Dokumen yang diinput di sini otomatis dikelompokkan pada menu Informasi Berkala, Serta-Merta, atau Setiap Saat di halaman depan.</p>
 
-      <!-- TAB 2: DAFTAR KEBERATAN -->
-      <section id="tab-keberatan" class="tab-content hidden bg-white rounded-2xl shadow p-6">
-        <h2 class="font-bold text-lg mb-4">Daftar Pengajuan Keberatan</h2>
-        <div class="overflow-x-auto">
-          <table class="w-full text-sm text-left border-collapse">
-            <thead class="bg-slate-50 text-slate-600 border-b">
-              <tr>
-                <th class="p-3">No. Keberatan</th>
-                <th class="p-3">Ref. Tiket</th>
-                <th class="p-3">Pemohon</th>
-                <th class="p-3">Alasan & Uraian</th>
-                <th class="p-3">Status</th>
-                <th class="p-3 text-center">Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="tbody-keberatan" class="divide-y"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- TAB 3: KELOLA DOKUMEN DIP -->
-      <section id="tab-dip" class="tab-content hidden space-y-6">
-        <div class="bg-white rounded-2xl shadow p-6 max-w-2xl">
-          <h2 class="font-bold text-lg mb-4">+ Tambah Dokumen Informasi Publik (DIP) Baru</h2>
-          <form onsubmit="simpanDIP(event)" class="space-y-4 text-sm">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="font-semibold block mb-1">Kategori Utama *</label>
-                <select name="kategori" required class="w-full border rounded-xl px-3 py-2 bg-white">
-                  <option value="Informasi Berkala">Informasi Berkala</option>
-                  <option value="Informasi Serta-Merta">Informasi Serta-Merta</option>
-                  <option value="Informasi Setiap Saat">Informasi Setiap Saat</option>
-                </select>
-              </div>
-              <div>
-                <label class="font-semibold block mb-1">Tahun *</label>
-                <input type="number" name="tahun" value="2026" required class="w-full border rounded-xl px-3 py-2">
-              </div>
-            </div>
+        <form id="form-tambah-dip" onsubmit="simpanDIP(event)" class="space-y-4 text-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="font-semibold block mb-1">Sub-Kelompok (Pita Judul A, B, C...) *</label>
-              <input type="text" name="sub_kelompok" list="daftar-subkelompok" required placeholder="Pilih atau ketik (misal: A. Profil Kementerian Agama)" class="w-full border rounded-xl px-3 py-2">
-              <datalist id="daftar-subkelompok">
-                <option value="A. Profil Kementerian Agama">
-                <option value="B. Program dan/atau Kegiatan yang Sedang Dijalankan">
-                <option value="C. Informasi Kinerja">
-                <option value="D. Informasi Laporan Keuangan">
-                <option value="E. Informasi Laporan Akses Informasi Publik">
-                <option value="F. Informasi tentang Peraturan, Keputusan, dan/atau Kebijakan">
-              </datalist>
-            </div>
-            <div>
-              <label class="font-semibold block mb-1">Judul Item Informasi / Dokumen *</label>
-              <input type="text" name="judul" required placeholder="Contoh: Alamat Kantor Lengkap / Visi dan Misi / Rencana Kerja Tahunan" class="w-full border rounded-xl px-3 py-2">
-            </div>
-            <div>
-              <label class="font-semibold block mb-1">Unit Kerja / Seksi Pengelola *</label>
-              <select name="unit_kerja" required class="w-full border rounded-xl px-3 py-2 bg-white">
-                <option value="Subbag Tata Usaha">Subbag Tata Usaha</option>
-                <option value="Seksi Bimas Islam">Seksi Bimas Islam</option>
-                <option value="Seksi Pendidikan Madrasah (PENDMA)">Seksi Pendidikan Madrasah (PENDMA)</option>
-                <option value="Seksi Pendidikan Agama dan Keagamaan Islam (PAPKIS)">Seksi Pendidikan Agama dan Keagamaan Islam (PAPKIS)</option>
-                <option value="Penyelenggara Zakat & Wakaf">Penyelenggara Zakat & Wakaf</option>
+              <label class="font-semibold block mb-1">Kategori Informasi Publik *</label>
+              <select name="kategori" id="select-kategori-dip" onchange="updateSubKelompokOptions('select-kategori-dip', 'select-subkelompok-dip')" required class="w-full border rounded-xl px-3 py-2.5 bg-white">
+                <option value="Informasi Berkala">Informasi Berkala</option>
+                <option value="Informasi Serta-Merta">Informasi Serta-Merta</option>
+                <option value="Informasi Setiap Saat">Informasi Setiap Saat</option>
               </select>
             </div>
             <div>
-              <label class="font-semibold block mb-1">Ringkasan Isi Informasi</label>
-              <textarea name="ringkasan" rows="2" class="w-full border rounded-xl px-3 py-2"></textarea>
+              <label class="font-semibold block mb-1">Tahun Dokumen *</label>
+              <input type="number" name="tahun" value="2026" min="2015" max="2035" required class="w-full border rounded-xl px-3 py-2.5">
             </div>
+          </div>
+
+          <div>
+            <label class="font-semibold block mb-1">Sub-Kelompok Informasi (Sesuai Standar UU KIP) *</label>
+            <select name="sub_kelompok" id="select-subkelompok-dip" required class="w-full border rounded-xl px-3 py-2.5 bg-white">
+              <!-- Diisi otomatis oleh JavaScript -->
+            </select>
+            <p class="text-[11px] text-slate-400 mt-1">Menentukan judul bagian berhuruf (A, B, C...) pada halaman publik.</p>
+          </div>
+
+          <div>
+            <label class="font-semibold block mb-1">Judul / Uraian Informasi *</label>
+            <input type="text" name="judul" placeholder="Contoh: Laporan Kinerja Instansi Pemerintah (LKjIP) Tahun 2025" required class="w-full border rounded-xl px-3 py-2.5">
+          </div>
+
+          <div>
+            <label class="font-semibold block mb-1">Ringkasan Isi Materi (Opsional)</label>
+            <textarea name="ringkasan" rows="2" placeholder="Keterangan singkat mengenai isi dokumen..." class="w-full border rounded-xl px-3 py-2.5"></textarea>
+          </div>
+
+          <div>
+            <label class="font-semibold block mb-1">Unit Kerja / Seksi Pengelola *</label>
+            <select name="unit_kerja" required class="w-full border rounded-xl px-3 py-2.5 bg-white">
+              <option value="Subbag Tata Usaha">Subbag Tata Usaha</option>
+              <option value="Seksi Bimas Islam">Seksi Bimas Islam</option>
+              <option value="Seksi Pendidikan Madrasah (PENDMA)">Seksi Pendidikan Madrasah (PENDMA)</option>
+              <option value="Seksi Pendidikan Agama dan Keagamaan Islam (PAPKIS)">Seksi Pendidikan Agama dan Keagamaan Islam (PAPKIS)</option>
+              <option value="Penyelenggara Zakat & Wakaf">Penyelenggara Zakat & Wakaf</option>
+            </select>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-300 space-y-3">
             <div>
-              <label class="font-semibold block mb-1">Unggah File PDF (Maks 5MB) *</label>
-              <input type="file" id="file-dip" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.png" required class="w-full border rounded-xl px-3 py-1.5 text-xs">
+              <label class="font-semibold block mb-1">Unggah File Dokumen (PDF/DOCX/XLSX, Maks 5MB)</label>
+              <input type="file" id="file-dip" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.png" class="w-full text-xs">
             </div>
-            <button type="submit" id="btn-simpan-dip" class="bg-[#0B5E2B] hover:bg-[#146C38] text-white font-bold px-6 py-3 rounded-xl transition">
-              Publikasikan ke Daftar Informasi Publik
-            </button>
-          </form>
+            <div class="text-center text-xs text-slate-400 font-semibold">— ATAU —</div>
+            <div>
+              <label class="font-semibold block mb-1">Tautan Google Drive / URL Eksternal (Jika file besar)</label>
+              <input type="url" name="tautan_manual" placeholder="https://drive.google.com/..." class="w-full border rounded-xl px-3 py-2 bg-white text-xs">
+            </div>
+          </div>
+
+          <button type="submit" id="btn-simpan-dip" class="w-full bg-kemenag-main hover:bg-kemenag-dark text-white font-bold py-3 rounded-xl transition">
+            Simpan & Publikasikan ke Web
+          </button>
+        </form>
+      </section>
+
+      <!-- TAB 2: KELOLA DAFTAR DIP (EDIT & HAPUS) -->
+      <section id="tab-kelola-dip" class="hidden bg-white rounded-2xl shadow-sm border p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-kemenag-dark">Daftar Informasi Publik Terbit</h2>
+            <p class="text-xs text-slate-500">Edit pengelompokan atau hapus dokumen yang sudah terpublikasi.</p>
+          </div>
+          <button onclick="loadAdminDIP()" class="text-xs bg-emerald-50 text-kemenag-dark font-bold px-3 py-2 rounded-xl hover:bg-emerald-100">↻ Muat Ulang Data</button>
         </div>
 
-        <!-- Tabel Daftar DIP Terpublikasi -->
-        <div class="bg-white rounded-2xl shadow p-6">
-          <div class="flex justify-between items-center mb-4">
-            <h3 class="font-bold text-lg">Daftar Dokumen DIP Terpublikasi</h3>
-            <button onclick="muatDataAdmin()" class="text-xs bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg font-semibold">↻ Segarkan</button>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left border-collapse">
-              <thead class="bg-slate-50 text-slate-600 border-b">
-                <tr>
-                  <th class="p-3">Kategori</th>
-                  <th class="p-3">Sub-Kelompok</th>
-                  <th class="p-3">Judul Informasi</th>
-                  <th class="p-3">Unit Kerja</th>
-                  <th class="p-3">File</th>
-                  <th class="p-3 text-center">Kelola</th>
-                </tr>
-              </thead>
-              <tbody id="tbody-dip-admin" class="divide-y"></tbody>
-            </table>
-          </div>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input type="text" id="admin-search-dip" onkeyup="renderAdminDIP()" placeholder="Cari judul, sub-kelompok, atau unit kerja..." class="flex-1 border rounded-xl px-4 py-2 text-sm">
+          <select id="admin-filter-kat" onchange="renderAdminDIP()" class="border rounded-xl px-4 py-2 text-sm bg-white">
+            <option value="">Semua Kategori</option>
+            <option value="Informasi Berkala">Informasi Berkala</option>
+            <option value="Informasi Serta-Merta">Informasi Serta-Merta</option>
+            <option value="Informasi Setiap Saat">Informasi Setiap Saat</option>
+          </select>
+        </div>
+
+        <div class="overflow-x-auto border rounded-xl">
+          <table class="w-full text-xs sm:text-sm text-left">
+            <thead class="bg-emerald-50 text-kemenag-dark font-bold">
+              <tr>
+                <th class="p-3">Kategori & Sub-Kelompok</th>
+                <th class="p-3">Judul Informasi</th>
+                <th class="p-3">Unit Kerja</th>
+                <th class="p-3">Tahun</th>
+                <th class="p-3 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="admin-tbody-dip" class="divide-y">
+              <tr><td colspan="5" class="p-6 text-center text-slate-500">Memuat data...</td></tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
-      <!-- TAB 4: KELOLA DOKUMEN PPID -->
-      <section id="tab-dokppid" class="tab-content hidden space-y-6">
-        <div class="bg-white rounded-2xl shadow p-6 max-w-2xl">
-          <h2 class="font-bold text-lg mb-4">+ Tambah Dokumen Kelembagaan PPID</h2>
-          <form onsubmit="simpanDokPPID(event)" class="space-y-4 text-sm">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="font-semibold block mb-1">Jenis Dokumen PPID *</label>
-                <select name="jenis_dokumen" required class="w-full border rounded-xl px-3 py-2 bg-white">
-                  <option value="SK Tim PPID">SK Tim PPID</option>
-                  <option value="SOP Layanan">SOP Layanan</option>
-                  <option value="Laporan Tahunan PPID">Laporan Tahunan PPID</option>
-                  <option value="Maklumat & Standar Layanan">Maklumat & Standar Layanan</option>
-                </select>
-              </div>
-              <div>
-                <label class="font-semibold block mb-1">Tahun *</label>
-                <input type="number" name="tahun" value="2026" required class="w-full border rounded-xl px-3 py-2">
-              </div>
-            </div>
-            <div>
-              <label class="font-semibold block mb-1">Judul Dokumen *</label>
-              <input type="text" name="judul" required placeholder="Contoh: SK Pembentukan Tim PPID Kemenag Kab. Pohuwato Tahun 2026" class="w-full border rounded-xl px-3 py-2">
-            </div>
-            <div>
-              <label class="font-semibold block mb-1">Unggah File PDF (Maks 5MB) *</label>
-              <input type="file" id="file-dokppid" accept=".pdf,.doc,.docx" required class="w-full border rounded-xl px-3 py-1.5 text-xs">
-            </div>
-            <button type="submit" id="btn-simpan-dokppid" class="bg-[#0B5E2B] hover:bg-[#146C38] text-white font-bold px-6 py-3 rounded-xl transition">
-              Publikasikan ke Menu Dokumen PPID
-            </button>
-          </form>
+      <!-- TAB 3: PERMOHONAN MASUK -->
+      <section id="tab-permohonan" class="hidden bg-white rounded-2xl shadow-sm border p-6 space-y-4">
+        <div class="flex justify-between items-center">
+          <h2 class="text-lg font-bold text-kemenag-dark">Daftar Permohonan Informasi Publik</h2>
+          <button onclick="loadAdminPermohonan()" class="text-xs bg-emerald-50 text-kemenag-dark font-bold px-3 py-2 rounded-xl">↻ Muat Ulang</button>
         </div>
+        <div class="overflow-x-auto border rounded-xl">
+          <table class="w-full text-xs sm:text-sm text-left">
+            <thead class="bg-emerald-50 text-kemenag-dark font-bold">
+              <tr>
+                <th class="p-3">No. Registrasi</th>
+                <th class="p-3">Pemohon</th>
+                <th class="p-3">Rincian Informasi</th>
+                <th class="p-3">Status</th>
+                <th class="p-3 text-center">Tindak Lanjut</th>
+              </tr>
+            </thead>
+            <tbody id="admin-tbody-permohonan" class="divide-y">
+              <tr><td colspan="5" class="p-6 text-center text-slate-500">Klik tab ini untuk memuat permohonan...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-        <div class="bg-white rounded-2xl shadow p-6">
-          <div class="flex justify-between items-center mb-4">
-            <h3 class="font-bold text-lg">Daftar Dokumen Kelembagaan PPID</h3>
-            <button onclick="muatDataAdmin()" class="text-xs bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg font-semibold">↻ Segarkan</button>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left border-collapse">
-              <thead class="bg-slate-50 text-slate-600 border-b">
-                <tr>
-                  <th class="p-3">Jenis Dokumen</th>
-                  <th class="p-3">Judul Dokumen</th>
-                  <th class="p-3">Tahun</th>
-                  <th class="p-3">File</th>
-                  <th class="p-3 text-center">Kelola</th>
-                </tr>
-              </thead>
-              <tbody id="tbody-dokppid-admin" class="divide-y"></tbody>
-            </table>
-          </div>
+      <!-- TAB 4: PENGAJUAN KEBERATAN -->
+      <section id="tab-keberatan" class="hidden bg-white rounded-2xl shadow-sm border p-6 space-y-4">
+        <div class="flex justify-between items-center">
+          <h2 class="text-lg font-bold text-kemenag-dark">Daftar Pengajuan Keberatan</h2>
+          <button onclick="loadAdminKeberatan()" class="text-xs bg-emerald-50 text-kemenag-dark font-bold px-3 py-2 rounded-xl">↻ Muat Ulang</button>
         </div>
+        <div class="overflow-x-auto border rounded-xl">
+          <table class="w-full text-xs sm:text-sm text-left">
+            <thead class="bg-emerald-50 text-kemenag-dark font-bold">
+              <tr>
+                <th class="p-3">No. Reg Keberatan</th>
+                <th class="p-3">No. Reg Asal</th>
+                <th class="p-3">Pemohon & Alasan</th>
+                <th class="p-3">Status</th>
+                <th class="p-3 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="admin-tbody-keberatan" class="divide-y">
+              <tr><td colspan="5" class="p-6 text-center text-slate-500">Klik tab ini untuk memuat data keberatan...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 5: DOKUMEN KELEMBAGAAN PPID -->
+      <section id="tab-dok-ppid" class="hidden bg-white rounded-2xl shadow-sm border p-6 max-w-3xl space-y-4">
+        <h2 class="text-lg font-bold text-kemenag-dark">Unggah Dokumen Kelembagaan PPID</h2>
+        <form id="form-dok-ppid" onsubmit="simpanDokPPID(event)" class="space-y-4 text-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="font-semibold block mb-1">Jenis Dokumen *</label>
+              <select name="jenis_dokumen" required class="w-full border rounded-xl px-3 py-2.5 bg-white">
+                <option value="SK Tim PPID">SK Tim PPID</option>
+                <option value="SOP Layanan">SOP Layanan</option>
+                <option value="Laporan Tahunan PPID">Laporan Tahunan PPID</option>
+                <option value="Maklumat & Standar Layanan">Maklumat & Standar Layanan</option>
+              </select>
+            </div>
+            <div>
+              <label class="font-semibold block mb-1">Tahun *</label>
+              <input type="number" name="tahun" value="2026" required class="w-full border rounded-xl px-3 py-2.5">
+            </div>
+          </div>
+          <div>
+            <label class="font-semibold block mb-1">Judul Dokumen *</label>
+            <input type="text" name="judul" required class="w-full border rounded-xl px-3 py-2.5">
+          </div>
+          <div>
+            <label class="font-semibold block mb-1">File Dokumen (PDF, Maks 5MB) *</label>
+            <input type="file" id="file-dok-ppid" accept=".pdf,.doc,.docx" required class="w-full border rounded-xl px-3 py-2 text-xs">
+          </div>
+          <button type="submit" id="btn-simpan-dokppid" class="w-full bg-kemenag-main hover:bg-kemenag-dark text-white font-bold py-3 rounded-xl">
+            Unggah Dokumen PPID
+          </button>
+        </form>
       </section>
     </main>
   </div>
 
-  <!-- MODAL UPDATE STATUS TIKET -->
-  <div id="modal-update" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
-      <h3 class="font-bold text-lg mb-4">Tindak Lanjuti Tiket: <span id="upd-noreg" class="text-[#0B5E2B]"></span></h3>
-      <form onsubmit="kirimUpdateStatus(event)" class="space-y-3 text-sm">
-        <input type="hidden" id="upd-jenis">
-        <div>
-          <label class="font-semibold block mb-1">Status Layanan</label>
-          <select id="upd-status" class="w-full border rounded-xl px-3 py-2 bg-white">
-            <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
-            <option value="Sedang Diproses">Sedang Diproses</option>
-            <option value="Selesai / Diberikan">Selesai / Diberikan</option>
-            <option value="Ditolak (Dikecualikan)">Ditolak (Dikecualikan)</option>
-          </select>
-        </div>
-        <div>
-          <label class="font-semibold block mb-1">Keterangan / Tanggapan Petugas</label>
-          <textarea id="upd-keterangan" rows="3" required class="w-full border rounded-xl px-3 py-2"></textarea>
-        </div>
-        <div id="box-upload-jawaban">
-          <label class="font-semibold block mb-1">Lampirkan Dokumen Jawaban (Opsional, PDF)</label>
-          <input type="file" id="file-jawaban" accept=".pdf,.zip,.jpg,.png" class="w-full border rounded-xl px-3 py-1.5 text-xs">
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="tutupModalUpdate()" class="px-4 py-2 rounded-xl border">Batal</button>
-          <button type="submit" id="btn-simpan-update" class="bg-[#0B5E2B] text-white font-bold px-4 py-2 rounded-xl">Simpan Perubahan</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL EDIT DOKUMEN DIP -->
+  <!-- MODAL EDIT DIP -->
   <div id="modal-edit-dip" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl">
-      <h3 class="font-bold text-lg mb-4">Edit Dokumen DIP</h3>
-      <form onsubmit="kirimEditDIP(event)" class="space-y-3 text-sm">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden">
+      <div class="p-4 bg-kemenag-dark text-white flex justify-between items-center">
+        <h3 class="font-bold">Edit Daftar Informasi Publik</h3>
+        <button onclick="closeEditModal()" class="text-2xl leading-none">&times;</button>
+      </div>
+      <form onsubmit="simpanEditDIP(event)" class="p-5 space-y-3 text-sm">
         <input type="hidden" id="edit-dip-id">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="font-semibold block mb-1">Kategori Informasi *</label>
-            <select id="edit-dip-kategori" required class="w-full border rounded-xl px-3 py-2 bg-white">
+            <label class="font-semibold block mb-1">Kategori *</label>
+            <select id="edit-dip-kategori" onchange="updateSubKelompokOptions('edit-dip-kategori', 'edit-dip-subkelompok')" class="w-full border rounded-xl px-3 py-2 bg-white">
               <option value="Informasi Berkala">Informasi Berkala</option>
               <option value="Informasi Serta-Merta">Informasi Serta-Merta</option>
               <option value="Informasi Setiap Saat">Informasi Setiap Saat</option>
@@ -299,8 +297,8 @@
           </div>
         </div>
         <div>
-          <label class="font-semibold block mb-1">Sub-Kelompok (Pita Judul A, B, C...) *</label>
-          <input type="text" id="edit-dip-subkelompok" list="daftar-subkelompok" required class="w-full border rounded-xl px-3 py-2">
+          <label class="font-semibold block mb-1">Sub-Kelompok Informasi *</label>
+          <select id="edit-dip-subkelompok" required class="w-full border rounded-xl px-3 py-2 bg-white"></select>
         </div>
         <div>
           <label class="font-semibold block mb-1">Judul Informasi *</label>
@@ -308,7 +306,7 @@
         </div>
         <div>
           <label class="font-semibold block mb-1">Unit Kerja *</label>
-          <select id="edit-dip-unit" required class="w-full border rounded-xl px-3 py-2 bg-white">
+          <select id="edit-dip-unit" class="w-full border rounded-xl px-3 py-2 bg-white">
             <option value="Subbag Tata Usaha">Subbag Tata Usaha</option>
             <option value="Seksi Bimas Islam">Seksi Bimas Islam</option>
             <option value="Seksi Pendidikan Madrasah (PENDMA)">Seksi Pendidikan Madrasah (PENDMA)</option>
@@ -317,91 +315,93 @@
           </select>
         </div>
         <div>
-          <label class="font-semibold block mb-1">Ringkasan</label>
-          <textarea id="edit-dip-ringkasan" rows="2" class="w-full border rounded-xl px-3 py-2"></textarea>
+          <label class="font-semibold block mb-1">Tautan File</label>
+          <input type="url" id="edit-dip-link" class="w-full border rounded-xl px-3 py-2 text-xs">
         </div>
-        <div>
-          <label class="font-semibold block mb-1">Ganti File PDF (Kosongkan jika tidak diganti)</label>
-          <input type="file" id="edit-dip-file" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.png" class="w-full border rounded-xl px-3 py-1.5 text-xs">
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="tutupModalEditDIP()" class="px-4 py-2 rounded-xl border">Batal</button>
-          <button type="submit" id="btn-update-dip" class="bg-[#0B5E2B] text-white font-bold px-4 py-2 rounded-xl">Simpan Perubahan</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL EDIT DOKUMEN PPID -->
-  <div id="modal-edit-dokppid" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl">
-      <h3 class="font-bold text-lg mb-4">Edit Dokumen Kelembagaan PPID</h3>
-      <form onsubmit="kirimEditDokPPID(event)" class="space-y-3 text-sm">
-        <input type="hidden" id="edit-dok-id">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="font-semibold block mb-1">Jenis Dokumen *</label>
-            <select id="edit-dok-jenis" required class="w-full border rounded-xl px-3 py-2 bg-white">
-              <option value="SK Tim PPID">SK Tim PPID</option>
-              <option value="SOP Layanan">SOP Layanan</option>
-              <option value="Laporan Tahunan PPID">Laporan Tahunan PPID</option>
-              <option value="Maklumat & Standar Layanan">Maklumat & Standar Layanan</option>
-            </select>
-          </div>
-          <div>
-            <label class="font-semibold block mb-1">Tahun *</label>
-            <input type="number" id="edit-dok-tahun" required class="w-full border rounded-xl px-3 py-2">
-          </div>
-        </div>
-        <div>
-          <label class="font-semibold block mb-1">Judul Dokumen *</label>
-          <input type="text" id="edit-dok-judul" required class="w-full border rounded-xl px-3 py-2">
-        </div>
-        <div>
-          <label class="font-semibold block mb-1">Ganti File PDF (Kosongkan jika tidak diganti)</label>
-          <input type="file" id="edit-dok-file" accept=".pdf,.doc,.docx" class="w-full border rounded-xl px-3 py-1.5 text-xs">
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="tutupModalEditDokPPID()" class="px-4 py-2 rounded-xl border">Batal</button>
-          <button type="submit" id="btn-update-dok" class="bg-[#0B5E2B] text-white font-bold px-4 py-2 rounded-xl">Simpan Perubahan</button>
-        </div>
+        <button type="submit" id="btn-update-dip" class="w-full bg-kemenag-main text-white font-bold py-2.5 rounded-xl">Simpan Perubahan</button>
       </form>
     </div>
   </div>
 
   <script>
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbzICiCpl9CjR59B1LwcoRHO7V8_uorQPgTQILwzz6kRvDd6EPB8xtxnM5dXrioFmx_j/exec';
-    let cacheDIP = [];
-    let cacheDokPPID = [];
 
-    window.onload = () => {
-      const user = sessionStorage.getItem('ppid_admin');
-      if (user) {
-        tampilkanDashboard(JSON.parse(user));
-      }
+    // DAFTAR STANDAR SUB-KELOMPOK BERDASARKAN UU NO. 14/2008 & PERKI NO. 1/2021
+    const SUB_KELOMPOK_MAP = {
+      'Informasi Berkala': [
+        'A. Profil Badan Publik (Kemenag Kab. Pohuwato)',
+        'B. Program dan/atau Kegiatan yang Sedang Dijalankan',
+        'C. Informasi tentang Kinerja (LKjIP / LAKIP)',
+        'D. Informasi Laporan Keuangan & Realisasi Anggaran',
+        'E. Laporan Akses Informasi Publik (Layanan PPID)',
+        'F. Peraturan, Keputusan, dan/atau Kebijakan yang Mengikat',
+        'G. Hak dan Tata Cara Memperoleh Informasi Publik',
+        'H. Tata Cara Pengaduan Penyalahgunaan Wewenang / Pelanggaran',
+        'I. Informasi Pengadaan Barang dan Jasa (RUP / SiRUP)',
+        'J. Prosedur Peringatan Dini dan Evakuasi Keadaan Darurat'
+      ],
+      'Informasi Serta-Merta': [
+        'A. Informasi Bencana Alam & Keadaan Darurat',
+        'B. Informasi Gangguan Layanan Publik & Penanggulangannya',
+        'C. Pengumuman Mendesak Terkait Hajat Hidup Orang Banyak'
+      ],
+      'Informasi Setiap Saat': [
+        'A. Daftar Informasi Publik (DIP)',
+        'B. Hasil Keputusan Badan Publik & Pertimbangannya',
+        'C. Seluruh Kebijakan & Dokumen Pendukungnya',
+        'D. Rencana Kerja Proyek & Perjanjian dengan Pihak Ketiga',
+        'E. Informasi & Kebijakan Pejabat Publik dalam Pertemuan Terbuka',
+        'F. Prosedur Kerja & Standar Operasional Prosedur (SOP)',
+        'G. Laporan Mengenai Pelayanan Akses Informasi Publik'
+      ]
     };
+
+    let adminDIPList = [];
+
+    // Isi dropdown Sub-Kelompok secara dinamis saat Kategori berubah
+    function updateSubKelompokOptions(katSelectId, subSelectId, selectedValue = '') {
+      const kat = document.getElementById(katSelectId).value;
+      const subSelect = document.getElementById(subSelectId);
+      const options = SUB_KELOMPOK_MAP[kat] || ['Umum'];
+
+      subSelect.innerHTML = options.map(opt =>
+        `<option value="${opt}" ${opt === selectedValue ? 'selected' : ''}>${opt}</option>`
+      ).join('');
+    }
+
+    // Inisialisasi awal dropdown saat halaman dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      updateSubKelompokOptions('select-kategori-dip', 'select-subkelompok-dip');
+      const savedUser = sessionStorage.getItem('ppid_admin_user');
+      if (savedUser) {
+        document.getElementById('login-section').classList.add('hidden');
+        document.getElementById('dashboard-section').classList.remove('hidden');
+        document.getElementById('admin-greeting').textContent = `Petugas: ${savedUser}`;
+      }
+    });
 
     async function prosesLogin(e) {
       e.preventDefault();
       const btn = document.getElementById('btn-login');
+      const username = document.getElementById('login-user').value.trim();
+      const password = document.getElementById('login-pass').value.trim();
+
       btn.disabled = true;
-      btn.textContent = 'Memeriksa...';
+      btn.textContent = 'Memverifikasi...';
 
       try {
         const res = await fetch(GAS_URL, {
           method: 'POST',
-          body: JSON.stringify({
-            action: 'adminLogin',
-            username: document.getElementById('username').value,
-            password: document.getElementById('password').value
-          })
+          body: JSON.stringify({ action: 'loginAdmin', username, password })
         });
         const json = await res.json();
         if (json.status === 'success') {
-          sessionStorage.setItem('ppid_admin', JSON.stringify(json.user));
-          tampilkanDashboard(json.user);
+          sessionStorage.setItem('ppid_admin_user', json.nama || username);
+          document.getElementById('login-section').classList.add('hidden');
+          document.getElementById('dashboard-section').classList.remove('hidden');
+          document.getElementById('admin-greeting').textContent = `Petugas: ${json.nama || username}`;
         } else {
-          alert(json.message);
+          alert(json.message || 'Username atau password salah.');
         }
       } catch (err) {
         alert('Gagal terhubung ke server GAS.');
@@ -411,117 +411,43 @@
       }
     }
 
-    function tampilkanDashboard(user) {
-      document.getElementById('login-screen').classList.add('hidden');
-      document.getElementById('dashboard-screen').classList.remove('hidden');
-      document.getElementById('admin-badge').textContent = `${user.nama} (${user.role})`;
-      muatDataAdmin();
-    }
-
-    function logout() {
-      sessionStorage.removeItem('ppid_admin');
+    function logoutAdmin() {
+      sessionStorage.removeItem('ppid_admin_user');
       location.reload();
     }
 
     function switchTab(tabId) {
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-      document.getElementById(tabId).classList.remove('hidden');
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.remove('bg-[#0B5E2B]', 'text-white');
-        btn.classList.add('bg-white', 'text-slate-700');
+      const tabs = ['tab-tambah-dip', 'tab-kelola-dip', 'tab-permohonan', 'tab-keberatan', 'tab-dok-ppid'];
+      tabs.forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+        const btn = document.getElementById('btn-' + id);
+        btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border hover:bg-emerald-50';
       });
-      const activeBtn = document.getElementById('btn-' + tabId);
-      activeBtn.classList.remove('bg-white', 'text-slate-700');
-      activeBtn.classList.add('bg-[#0B5E2B]', 'text-white');
+      document.getElementById(tabId).classList.remove('hidden');
+      document.getElementById('btn-' + tabId).className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-kemenag-main text-white';
+
+      if (tabId === 'tab-kelola-dip') loadAdminDIP();
+      if (tabId === 'tab-permohonan') loadAdminPermohonan();
+      if (tabId === 'tab-keberatan') loadAdminKeberatan();
     }
 
-    async function muatDataAdmin() {
-      try {
-        const res = await fetch(`${GAS_URL}?action=getAdminData`);
-        const json = await res.json();
-        if (json.status === 'success') {
-          cacheDIP = json.dip || [];
-          cacheDokPPID = json.dok_ppid || [];
-          renderPermohonan(json.permohonan);
-          renderKeberatan(json.keberatan);
-          renderDIPAdmin(cacheDIP);
-          renderDokPPIDAdmin(cacheDokPPID);
-        }
-      } catch (err) {
-        console.error(err);
-      }
-    }
-
-    function renderPermohonan(list) {
-      const tbody = document.getElementById('tbody-permohonan');
-      if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada permohonan masuk.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = list.map(p => `
-        <tr class="hover:bg-slate-50">
-          <td class="p-3"><div class="font-bold text-[#0B5E2B]">${p.no_reg}</div><div class="text-xs text-slate-400">${p.tanggal}</div></td>
-          <td class="p-3"><div class="font-semibold">${p.nama}</div><div class="text-xs text-slate-500">WA: ${p.no_hp}</div></td>
-          <td class="p-3 max-w-xs"><p class="line-clamp-2">${p.rincian}</p></td>
-          <td class="p-3">${p.link_ktp && p.link_ktp !== '-' ? `<a href="${p.link_ktp}" target="_blank" class="text-blue-600 underline text-xs">Lihat KTP</a>` : '-'}</td>
-          <td class="p-3"><span class="px-2 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">${p.status}</span></td>
-          <td class="p-3 text-center">
-            <button onclick="bukaModalUpdate('Permohonan', '${p.no_reg}', '${p.status}', \`${p.keterangan || ''}\`)" class="bg-slate-800 text-white text-xs px-3 py-1.5 rounded-lg hover:bg-slate-700">Proses</button>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    function renderKeberatan(list) {
-      const tbody = document.getElementById('tbody-keberatan');
-      if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada pengajuan keberatan.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = list.map(k => `
-        <tr class="hover:bg-slate-50">
-          <td class="p-3 font-bold text-red-700">${k.no_reg}</td>
-          <td class="p-3 text-xs font-semibold">${k.no_reg_asal}</td>
-          <td class="p-3"><div class="font-semibold">${k.nama}</div><div class="text-xs text-slate-500">${k.no_hp}</div></td>
-          <td class="p-3 max-w-xs"><div class="font-semibold text-xs">${k.alasan}</div><p class="text-xs text-slate-600">${k.kasus_posisi}</p></td>
-          <td class="p-3"><span class="px-2 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-800">${k.status}</span></td>
-          <td class="p-3 text-center">
-            <button onclick="bukaModalUpdate('Keberatan', '${k.no_reg}', '${k.status}', \`${k.tanggapan || ''}\`)" class="bg-slate-800 text-white text-xs px-3 py-1.5 rounded-lg">Tanggapi</button>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    // --- KELOLA DIP ---
-    function renderDIPAdmin(list) {
-      const tbody = document.getElementById('tbody-dip-admin');
-      if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada dokumen DIP.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = list.map(d => `
-        <tr class="hover:bg-slate-50">
-          <td class="p-3"><span class="px-2 py-1 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-800">${d.kategori}</span></td>
-          <td class="p-3 text-xs font-semibold text-slate-700">${d.sub_kelompok || '-'}</td>
-          <td class="p-3 font-medium">${d.judul}</td>
-          <td class="p-3 text-xs text-slate-600">${d.unit_kerja}</td>
-          <td class="p-3">${d.tautan ? `<a href="${d.tautan}" target="_blank" class="text-blue-600 underline text-xs">Buka File</a>` : '-'}</td>
-          <td class="p-3 text-center space-x-1 whitespace-nowrap">
-            <button onclick="bukaModalEditDIP('${d.id}')" class="bg-amber-500 hover:bg-amber-600 text-white text-xs px-2.5 py-1.5 rounded-lg font-semibold">Edit</button>
-            <button onclick="hapusItemDIP('${d.id}')" class="bg-red-600 hover:bg-red-700 text-white text-xs px-2.5 py-1.5 rounded-lg font-semibold">Hapus</button>
-          </td>
-        </tr>
-      `).join('');
-    }
-
+    // SIMPAN DIP BARU
     async function simpanDIP(e) {
       e.preventDefault();
       const btn = document.getElementById('btn-simpan-dip');
-      const file = document.getElementById('file-dip').files[0];
-      btn.disabled = true;
-      btn.textContent = 'Mengunggah ke Drive...';
+      const fileInput = document.getElementById('file-dip');
+      const file = fileInput.files[0];
 
-      const payload = Object.fromEntries(new FormData(e.target).entries());
+      if (file && file.size > 5 * 1024 * 1024) {
+        alert('Ukuran file maksimal 5MB. Untuk file lebih besar, unggah ke Google Drive lalu tempel tautannya.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Mengunggah & menyimpan data...';
+
+      const formData = new FormData(e.target);
+      const payload = Object.fromEntries(formData.entries());
       payload.action = 'tambahDIP';
 
       if (file) {
@@ -534,40 +460,90 @@
       try {
         const res = await fetch(GAS_URL, { method: 'POST', body: JSON.stringify(payload) });
         const json = await res.json();
-        alert(json.message);
         if (json.status === 'success') {
+          alert('Dokumen berhasil dipublikasikan ke halaman web!');
           e.target.reset();
-          muatDataAdmin();
+          updateSubKelompokOptions('select-kategori-dip', 'select-subkelompok-dip');
+        } else {
+          alert('Gagal menyimpan: ' + json.message);
         }
       } catch (err) {
-        alert('Gagal mengunggah dokumen.');
+        alert('Terjadi kesalahan koneksi.');
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Publikasikan ke Daftar Informasi Publik';
+        btn.textContent = 'Simpan & Publikasikan ke Web';
       }
     }
 
-    function bukaModalEditDIP(id) {
-      const item = cacheDIP.find(x => String(x.id) === String(id));
-      if (!item) return;
-      document.getElementById('edit-dip-id').value = item.id;
-      document.getElementById('edit-dip-kategori').value = item.kategori;
-      document.getElementById('edit-dip-tahun').value = item.tahun;
-      document.getElementById('edit-dip-subkelompok').value = item.sub_kelompok || '';
-      document.getElementById('edit-dip-judul').value = item.judul;
-      document.getElementById('edit-dip-unit').value = item.unit_kerja;
-      document.getElementById('edit-dip-ringkasan').value = item.ringkasan || '';
-      document.getElementById('edit-dip-file').value = '';
+    // KELOLA DIP (BACA, EDIT, HAPUS)
+    async function loadAdminDIP() {
+      const tbody = document.getElementById('admin-tbody-dip');
+      tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center text-slate-500">Memuat daftar DIP...</td></tr>';
+      try {
+        const res = await fetch(`${GAS_URL}?action=getDIP`);
+        const json = await res.json();
+        if (json.status === 'success') {
+          adminDIPList = json.data;
+          renderAdminDIP();
+        }
+      } catch (err) {
+        tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center text-red-500">Gagal memuat data.</td></tr>';
+      }
+    }
+
+    function renderAdminDIP() {
+      const tbody = document.getElementById('admin-tbody-dip');
+      const q = (document.getElementById('admin-search-dip').value || '').toLowerCase();
+      const kat = document.getElementById('admin-filter-kat').value;
+
+      const filtered = adminDIPList.filter(item => {
+        const matchKat = !kat || item.Kategori === kat;
+        const matchQ = (item.Judul_Informasi || '').toLowerCase().includes(q) ||
+                       (item.Sub_Kelompok || '').toLowerCase().includes(q) ||
+                       (item.Unit_Kerja || '').toLowerCase().includes(q);
+        return matchKat && matchQ;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center text-slate-500">Tidak ada data DIP ditemukan.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-3">
+            <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-emerald-100 text-emerald-800">${item.Kategori || '-'}</span>
+            <div class="text-[11px] font-semibold text-slate-600 mt-1">${item.Sub_Kelompok || '-'}</div>
+          </td>
+          <td class="p-3 font-medium text-slate-800">${item.Judul_Informasi || '-'}</td>
+          <td class="p-3 text-slate-600">${item.Unit_Kerja || '-'}</td>
+          <td class="p-3 text-slate-600">${item.Tahun || '-'}</td>
+          <td class="p-3 text-center space-x-1 whitespace-nowrap">
+            <button onclick='bukaModalEditDIP(${JSON.stringify(item).replace(/'/g, "&#39;")})' class="px-2.5 py-1 bg-amber-100 text-amber-800 rounded-lg font-bold text-xs hover:bg-amber-200">Edit</button>
+            <button onclick="hapusDIP('${item.ID}')" class="px-2.5 py-1 bg-red-100 text-red-700 rounded-lg font-bold text-xs hover:bg-red-200">Hapus</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function bukaModalEditDIP(item) {
+      document.getElementById('edit-dip-id').value = item.ID;
+      document.getElementById('edit-dip-kategori').value = item.Kategori || 'Informasi Berkala';
+      updateSubKelompokOptions('edit-dip-kategori', 'edit-dip-subkelompok', item.Sub_Kelompok);
+      document.getElementById('edit-dip-tahun').value = item.Tahun || 2026;
+      document.getElementById('edit-dip-judul').value = item.Judul_Informasi || '';
+      document.getElementById('edit-dip-unit').value = item.Unit_Kerja || 'Subbag Tata Usaha';
+      document.getElementById('edit-dip-link').value = item.Tautan_File || '';
       document.getElementById('modal-edit-dip').classList.remove('hidden');
       document.getElementById('modal-edit-dip').classList.add('flex');
     }
 
-    function tutupModalEditDIP() {
+    function closeEditModal() {
       document.getElementById('modal-edit-dip').classList.add('hidden');
       document.getElementById('modal-edit-dip').classList.remove('flex');
     }
 
-    async function kirimEditDIP(e) {
+    async function simpanEditDIP(e) {
       e.preventDefault();
       const btn = document.getElementById('btn-update-dip');
       btn.disabled = true;
@@ -577,215 +553,155 @@
         action: 'editDIP',
         id: document.getElementById('edit-dip-id').value,
         kategori: document.getElementById('edit-dip-kategori').value,
-        tahun: document.getElementById('edit-dip-tahun').value,
         sub_kelompok: document.getElementById('edit-dip-subkelompok').value,
+        tahun: document.getElementById('edit-dip-tahun').value,
         judul: document.getElementById('edit-dip-judul').value,
         unit_kerja: document.getElementById('edit-dip-unit').value,
-        ringkasan: document.getElementById('edit-dip-ringkasan').value
+        tautan_file: document.getElementById('edit-dip-link').value
       };
-
-      const file = document.getElementById('edit-dip-file').files[0];
-      if (file) {
-        const base64 = await toBase64(file);
-        payload.fileBase64 = base64.split(',')[1];
-        payload.fileName = file.name;
-        payload.fileMime = file.type;
-      }
 
       try {
         const res = await fetch(GAS_URL, { method: 'POST', body: JSON.stringify(payload) });
         const json = await res.json();
-        alert(json.message);
-        tutupModalEditDIP();
-        muatDataAdmin();
+        if (json.status === 'success') {
+          closeEditModal();
+          loadAdminDIP();
+        } else {
+          alert('Gagal memperbarui: ' + json.message);
+        }
       } catch (err) {
-        alert('Gagal menyimpan perubahan.');
+        alert('Kesalahan jaringan.');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Simpan Perubahan';
       }
     }
 
-    async function hapusItemDIP(id) {
-      if (!confirm('Yakin ingin menghapus dokumen DIP ini dari daftar publik?')) return;
+    async function hapusDIP(id) {
+      if (!confirm('Hapus dokumen informasi publik ini dari daftar?')) return;
       try {
-        const res = await fetch(GAS_URL, { method: 'POST', body: JSON.stringify({ action: 'hapusDIP', id }) });
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'hapusDIP', id })
+        });
         const json = await res.json();
-        alert(json.message);
-        muatDataAdmin();
+        if (json.status === 'success') {
+          loadAdminDIP();
+        } else {
+          alert('Gagal menghapus: ' + json.message);
+        }
       } catch (err) {
-        alert('Gagal menghapus dokumen.');
+        alert('Kesalahan jaringan.');
       }
     }
 
-    // --- KELOLA DOKUMEN PPID ---
-    function renderDokPPIDAdmin(list) {
-      const tbody = document.getElementById('tbody-dokppid-admin');
-      if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-slate-400">Belum ada dokumen PPID.</td></tr>';
-        return;
+    // PERMOHONAN & KEBERATAN ADMIN
+    async function loadAdminPermohonan() {
+      const tbody = document.getElementById('admin-tbody-permohonan');
+      tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center text-slate-500">Memuat data permohonan...</td></tr>';
+      try {
+        const res = await fetch(`${GAS_URL}?action=getAdminData`);
+        const json = await res.json();
+        if (json.status === 'success') {
+          const list = json.permohonan || [];
+          tbody.innerHTML = list.length ? list.map(p => `
+            <tr>
+              <td class="p-3 font-bold text-kemenag-dark">${p.No_Registrasi}</td>
+              <td class="p-3"><div>${p.Nama}</div><div class="text-[11px] text-slate-500">${p.No_HP}</div></td>
+              <td class="p-3">${p.Rincian_Informasi}</td>
+              <td class="p-3"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">${p.Status}</span></td>
+              <td class="p-3 text-center">
+                <button onclick="updateStatusTiket('${p.No_Registrasi}', 'Permohonan')" class="px-3 py-1 bg-kemenag-main text-white rounded-lg text-xs font-bold">Proses</button>
+              </td>
+            </tr>
+          `).join('') : '<tr><td colspan="5" class="p-6 text-center text-slate-500">Belum ada permohonan masuk.</td></tr>';
+        }
+      } catch (err) {
+        tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center text-red-500">Gagal memuat data.</td></tr>';
       }
-      tbody.innerHTML = list.map(d => `
-        <tr class="hover:bg-slate-50">
-          <td class="p-3"><span class="px-2 py-1 text-xs font-semibold rounded-full bg-amber-100 text-amber-800">${d.jenis_dokumen}</span></td>
-          <td class="p-3 font-medium">${d.judul}</td>
-          <td class="p-3">${d.tahun}</td>
-          <td class="p-3">${d.tautan ? `<a href="${d.tautan}" target="_blank" class="text-blue-600 underline text-xs">Buka File</a>` : '-'}</td>
-          <td class="p-3 text-center space-x-1 whitespace-nowrap">
-            <button onclick="bukaModalEditDokPPID('${d.id}')" class="bg-amber-500 hover:bg-amber-600 text-white text-xs px-2.5 py-1.5 rounded-lg font-semibold">Edit</button>
-            <button onclick="hapusItemDokPPID('${d.id}')" class="bg-red-600 hover:bg-red-700 text-white text-xs px-2.5 py-1.5 rounded-lg font-semibold">Hapus</button>
-          </td>
-        </tr>
-      `).join('');
+    }
+
+    async function loadAdminKeberatan() {
+      const tbody = document.getElementById('admin-tbody-keberatan');
+      tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center text-slate-500">Memuat data keberatan...</td></tr>';
+      try {
+        const res = await fetch(`${GAS_URL}?action=getAdminData`);
+        const json = await res.json();
+        if (json.status === 'success') {
+          const list = json.keberatan || [];
+          tbody.innerHTML = list.length ? list.map(k => `
+            <tr>
+              <td class="p-3 font-bold text-kemenag-dark">${k.No_Reg_Keberatan}</td>
+              <td class="p-3">${k.No_Reg_Asal}</td>
+              <td class="p-3"><div>${k.Nama}</div><div class="text-[11px] text-slate-500">${k.Alasan}</div></td>
+              <td class="p-3"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">${k.Status}</span></td>
+              <td class="p-3 text-center">
+                <button onclick="updateStatusTiket('${k.No_Reg_Keberatan}', 'Keberatan')" class="px-3 py-1 bg-kemenag-main text-white rounded-lg text-xs font-bold">Tanggapi</button>
+              </td>
+            </tr>
+          `).join('') : '<tr><td colspan="5" class="p-6 text-center text-slate-500">Belum ada pengajuan keberatan.</td></tr>';
+        }
+      } catch (err) {
+        tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center text-red-500">Gagal memuat data.</td></tr>';
+      }
+    }
+
+    async function updateStatusTiket(noReg, jenis) {
+      const statusBaru = prompt(`Masukkan status baru untuk ${noReg} (Contoh: Diproses / Selesai - Diberikan / Ditolak):`, 'Selesai - Diberikan');
+      if (!statusBaru) return;
+      const linkJawaban = prompt('Masukkan tautan file jawaban di Google Drive (kosongkan jika tidak ada):', '');
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'updateStatus',
+            jenis,
+            no_reg: noReg,
+            status_baru: statusBaru,
+            link_jawaban: linkJawaban || ''
+          })
+        });
+        const json = await res.json();
+        if (json.status === 'success') {
+          alert('Status berhasil diperbarui.');
+          jenis === 'Permohonan' ? loadAdminPermohonan() : loadAdminKeberatan();
+        }
+      } catch (err) {
+        alert('Gagal memperbarui status.');
+      }
     }
 
     async function simpanDokPPID(e) {
       e.preventDefault();
       const btn = document.getElementById('btn-simpan-dokppid');
-      const file = document.getElementById('file-dokppid').files[0];
-      btn.disabled = true;
-      btn.textContent = 'Mengunggah ke Drive...';
+      const file = document.getElementById('file-dok-ppid').files[0];
+      if (!file) return;
 
-      const payload = Object.fromEntries(new FormData(e.target).entries());
+      btn.disabled = true;
+      btn.textContent = 'Mengunggah...';
+
+      const formData = new FormData(e.target);
+      const payload = Object.fromEntries(formData.entries());
       payload.action = 'tambahDokumenPPID';
 
-      if (file) {
-        const base64 = await toBase64(file);
-        payload.fileBase64 = base64.split(',')[1];
-        payload.fileName = file.name;
-        payload.fileMime = file.type;
-      }
+      const base64 = await toBase64(file);
+      payload.fileBase64 = base64.split(',')[1];
+      payload.fileName = file.name;
+      payload.fileMime = file.type;
 
       try {
         const res = await fetch(GAS_URL, { method: 'POST', body: JSON.stringify(payload) });
         const json = await res.json();
-        alert(json.message);
         if (json.status === 'success') {
+          alert('Dokumen PPID berhasil diunggah!');
           e.target.reset();
-          muatDataAdmin();
         }
       } catch (err) {
-        alert('Gagal mengunggah dokumen PPID.');
+        alert('Gagal mengunggah.');
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Publikasikan ke Menu Dokumen PPID';
-      }
-    }
-
-    function bukaModalEditDokPPID(id) {
-      const item = cacheDokPPID.find(x => String(x.id) === String(id));
-      if (!item) return;
-      document.getElementById('edit-dok-id').value = item.id;
-      document.getElementById('edit-dok-jenis').value = item.jenis_dokumen;
-      document.getElementById('edit-dok-tahun').value = item.tahun;
-      document.getElementById('edit-dok-judul').value = item.judul;
-      document.getElementById('edit-dok-file').value = '';
-      document.getElementById('modal-edit-dokppid').classList.remove('hidden');
-      document.getElementById('modal-edit-dokppid').classList.add('flex');
-    }
-
-    function tutupModalEditDokPPID() {
-      document.getElementById('modal-edit-dokppid').classList.add('hidden');
-      document.getElementById('modal-edit-dokppid').classList.remove('flex');
-    }
-
-    async function kirimEditDokPPID(e) {
-      e.preventDefault();
-      const btn = document.getElementById('btn-update-dok');
-      btn.disabled = true;
-      btn.textContent = 'Menyimpan...';
-
-      const payload = {
-        action: 'editDokumenPPID',
-        id: document.getElementById('edit-dok-id').value,
-        jenis_dokumen: document.getElementById('edit-dok-jenis').value,
-        tahun: document.getElementById('edit-dok-tahun').value,
-        judul: document.getElementById('edit-dok-judul').value
-      };
-
-      const file = document.getElementById('edit-dok-file').files[0];
-      if (file) {
-        const base64 = await toBase64(file);
-        payload.fileBase64 = base64.split(',')[1];
-        payload.fileName = file.name;
-        payload.fileMime = file.type;
-      }
-
-      try {
-        const res = await fetch(GAS_URL, { method: 'POST', body: JSON.stringify(payload) });
-        const json = await res.json();
-        alert(json.message);
-        tutupModalEditDokPPID();
-        muatDataAdmin();
-      } catch (err) {
-        alert('Gagal menyimpan perubahan.');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Simpan Perubahan';
-      }
-    }
-
-    async function hapusItemDokPPID(id) {
-      if (!confirm('Yakin ingin menghapus dokumen PPID ini?')) return;
-      try {
-        const res = await fetch(GAS_URL, { method: 'POST', body: JSON.stringify({ action: 'hapusDokumenPPID', id }) });
-        const json = await res.json();
-        alert(json.message);
-        muatDataAdmin();
-      } catch (err) {
-        alert('Gagal menghapus dokumen.');
-      }
-    }
-
-    // --- KELOLA STATUS TIKET ---
-    function bukaModalUpdate(jenis, noReg, status, ket) {
-      document.getElementById('upd-jenis').value = jenis;
-      document.getElementById('upd-noreg').textContent = noReg;
-      document.getElementById('upd-status').value = status;
-      document.getElementById('upd-keterangan').value = ket;
-      document.getElementById('box-upload-jawaban').style.display = jenis === 'Permohonan' ? 'block' : 'none';
-      document.getElementById('modal-update').classList.remove('hidden');
-      document.getElementById('modal-update').classList.add('flex');
-    }
-
-    function tutupModalUpdate() {
-      document.getElementById('modal-update').classList.add('hidden');
-      document.getElementById('modal-update').classList.remove('flex');
-    }
-
-    async function kirimUpdateStatus(e) {
-      e.preventDefault();
-      const btn = document.getElementById('btn-simpan-update');
-      btn.disabled = true;
-      btn.textContent = 'Menyimpan...';
-
-      const payload = {
-        action: 'updateStatusTiket',
-        jenis: document.getElementById('upd-jenis').value,
-        no_reg: document.getElementById('upd-noreg').textContent,
-        status_baru: document.getElementById('upd-status').value,
-        keterangan: document.getElementById('upd-keterangan').value
-      };
-
-      const file = document.getElementById('file-jawaban').files[0];
-      if (file) {
-        const base64 = await toBase64(file);
-        payload.fileBase64 = base64.split(',')[1];
-        payload.fileName = file.name;
-        payload.fileMime = file.type;
-      }
-
-      try {
-        const res = await fetch(GAS_URL, { method: 'POST', body: JSON.stringify(payload) });
-        const json = await res.json();
-        alert(json.message);
-        tutupModalUpdate();
-        muatDataAdmin();
-      } catch (err) {
-        alert('Gagal memperbarui status.');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Simpan Perubahan';
+        btn.textContent = 'Unggah Dokumen PPID';
       }
     }
 
