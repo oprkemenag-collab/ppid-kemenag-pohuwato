@@ -17,6 +17,31 @@
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
 
+  <!-- TOPBAR: TEKS BERJALAN & JAM DIGITAL WITA -->
+  <div class="bg-[#0B5E2B] text-white text-xs border-b border-emerald-700/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
+      
+      <!-- Bagian Kiri: Teks Berjalan (Running Text) -->
+      <div class="flex items-center gap-2.5 flex-1 overflow-hidden">
+        <span class="bg-[#F5C518] text-slate-900 font-extrabold px-2.5 py-0.5 rounded text-[10px] uppercase tracking-wider shrink-0 shadow-sm">
+          Info PPID
+        </span>
+        <div class="overflow-hidden whitespace-nowrap flex-1 relative">
+          <div id="running-text" class="inline-block animate-marquee hover:[animation-play-state:paused] text-emerald-50 font-medium">
+            Selamat Datang di Layanan Pejabat Pengelola Informasi dan Dokumentasi (PPID) Kantor Kementerian Agama Kabupaten Pohuwato • Hak Anda untuk Tahu, Kami Siap Melayani • Jam Layanan PTSP: Senin–Kamis (08.00–16.00 WITA) & Jumat (08.00–16.30 WITA) • Layanan Informasi Publik Gratis (Tidak Dipungut Biaya).
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian Kanan: Tanggal & Jam Digital WITA -->
+      <div class="hidden sm:flex items-center gap-2 shrink-0 bg-black/25 px-3 py-1 rounded-lg border border-white/10 font-mono text-[11px]">
+        <span id="tanggal-sekarang" class="text-emerald-200 font-sans">Memuat tanggal...</span>
+        <span class="text-white/40">|</span>
+        <span id="jam-digital" class="text-[#F5C518] font-bold tracking-wider">00:00:00 WITA</span>
+      </div>
+
+    </div>
+  </div>
   <!-- NAVBAR -->
   <header class="bg-white shadow-sm sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
