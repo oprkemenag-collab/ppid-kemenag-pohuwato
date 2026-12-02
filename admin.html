@@ -268,6 +268,7 @@
       </div>
       <form onsubmit="simpanEditDIP(event)" class="p-5 space-y-3 text-sm">
         <input type="hidden" id="edit-dip-id">
+        <input type="hidden" id="edit-dip-judul-lama">
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="font-semibold block mb-1">Kategori *</label>
@@ -404,7 +405,7 @@
       if (tabId === 'tab-keberatan') loadAdminKeberatan();
     }
 
-    // SIMPAN DIP BARU (UNIT KERJA DIKOSONGKAN OTOMATIS)
+    // SIMPAN DIP BARU
     async function simpanDIP(e) {
       e.preventDefault();
       const btn = document.getElementById('btn-simpan-dip');
@@ -482,7 +483,7 @@
         return;
       }
 
-      tbody.innerHTML = filtered.map(item => `
+      tbody.innerHTML = filtered.map((item, idx) => `
         <tr class="hover:bg-slate-50">
           <td class="p-3">
             <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-emerald-100 text-emerald-800">${item.Kategori || '-'}</span>
@@ -491,15 +492,20 @@
           <td class="p-3 font-medium text-slate-800">${item.Judul_Informasi || '-'}</td>
           <td class="p-3 text-slate-600">${item.Tahun || '-'}</td>
           <td class="p-3 text-center space-x-1 whitespace-nowrap">
-            <button onclick='bukaModalEditDIP(${JSON.stringify(item).replace(/'/g, "&#39;")})' class="px-2.5 py-1 bg-amber-100 text-amber-800 rounded-lg font-bold text-xs hover:bg-amber-200">Edit</button>
-            <button onclick="hapusDIP('${item.ID}')" class="px-2.5 py-1 bg-red-100 text-red-700 rounded-lg font-bold text-xs hover:bg-red-200">Hapus</button>
+            <button onclick="bukaModalEditByIndex(${idx})" class="px-2.5 py-1 bg-amber-100 text-amber-800 rounded-lg font-bold text-xs hover:bg-amber-200">Edit</button>
+            <button onclick="hapusDIPByIndex(${idx})" class="px-2.5 py-1 bg-red-100 text-red-700 rounded-lg font-bold text-xs hover:bg-red-200">Hapus</button>
           </td>
         </tr>
       `).join('');
+
+      window._currentFilteredDIP = filtered;
     }
 
-    function bukaModalEditDIP(item) {
-      document.getElementById('edit-dip-id').value = item.ID;
+    function bukaModalEditByIndex(idx) {
+      const item = window._currentFilteredDIP[idx];
+      if (!item) return;
+      document.getElementById('edit-dip-id').value = item.ID || '';
+      document.getElementById('edit-dip-judul-lama').value = item.Judul_Informasi || '';
       document.getElementById('edit-dip-kategori').value = item.Kategori || 'Informasi Berkala';
       updateSubKelompokOptions('edit-dip-kategori', 'edit-dip-subkelompok', item.Sub_Kelompok);
       document.getElementById('edit-dip-tahun').value = item.Tahun || 2026;
@@ -523,6 +529,7 @@
       const payload = {
         action: 'editDIP',
         id: document.getElementById('edit-dip-id').value,
+        judul_lama: document.getElementById('edit-dip-judul-lama').value,
         kategori: document.getElementById('edit-dip-kategori').value,
         sub_kelompok: document.getElementById('edit-dip-subkelompok').value,
         tahun: document.getElementById('edit-dip-tahun').value,
@@ -548,12 +555,19 @@
       }
     }
 
-    async function hapusDIP(id) {
-      if (!confirm('Hapus dokumen informasi publik ini dari daftar?')) return;
+    async function hapusDIPByIndex(idx) {
+      const item = window._currentFilteredDIP[idx];
+      if (!item) return;
+      if (!confirm(`Hapus dokumen "${item.Judul_Informasi}" dari daftar?`)) return;
+
       try {
         const res = await fetch(GAS_URL, {
           method: 'POST',
-          body: JSON.stringify({ action: 'hapusDIP', id })
+          body: JSON.stringify({
+            action: 'hapusDIP',
+            id: item.ID || '',
+            judul: item.Judul_Informasi || ''
+          })
         });
         const json = await res.json();
         if (json.status === 'success') {
