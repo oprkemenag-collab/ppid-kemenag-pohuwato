@@ -126,7 +126,6 @@
 
     <!-- MENU DROPDOWN MOBILE -->
     <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 py-4 space-y-2 text-sm font-semibold text-slate-700 shadow-lg">
-      <!-- Jam Digital Versi Mobile -->
       <div class="flex items-center justify-between bg-emerald-50 text-kemenag-dark px-3 py-2 rounded-lg text-xs font-semibold">
         <span id="tanggal-mobile">Memuat tanggal...</span>
         <span id="jam-mobile" class="font-mono font-bold">00:00:00 WITA</span>
@@ -667,7 +666,29 @@
       }
 
       if (!filtered.length) {
-        container.innerHTML = `<div class="py-10 text-center text-slate-500 text-sm border rounded-xl bg-slate-50">Belum ada dokumen informasi publik pada kategori ini.</div>`;
+        if (kategoriDIPAktif === 'Informasi Serta-Merta' && !keyword) {
+          container.innerHTML = `
+            <div class="border border-emerald-200 rounded-xl bg-emerald-50/70 p-6 space-y-3">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#146C38] text-white font-bold text-lg shrink-0">✓</span>
+                <div>
+                  <h3 class="font-bold text-kemenag-dark text-base">Status Layanan: Kondisi Normal (Nihil Informasi Serta-Merta)</h3>
+                  <p class="text-xs text-slate-600">Saat ini tidak terdapat kejadian bencana alam, keadaan darurat, maupun gangguan layanan mendesak di lingkungan Kantor Kementerian Agama Kabupaten Pohuwato.</p>
+                </div>
+              </div>
+              <div class="bg-white border border-emerald-100 rounded-lg p-4 text-xs text-slate-700 space-y-1.5">
+                <p class="font-bold text-slate-800">Cakupan Informasi Serta-Merta (Pasal 10 UU No. 14 Tahun 2008):</p>
+                <ul class="list-disc pl-5 space-y-1 text-slate-600">
+                  <li><strong>A. Informasi Bencana Alam & Keadaan Darurat</strong> yang berdampak pada masyarakat, rumah ibadah, madrasah, atau layanan publik.</li>
+                  <li><strong>B. Informasi Gangguan Layanan Publik & Penanggulangannya</strong> (gangguan sistem Siskohat, SIMKAH KUA, atau layanan PTSP).</li>
+                  <li><strong>C. Pengumuman Mendesak Terkait Hajat Hidup Orang Banyak</strong> dan klarifikasi cepat atas disinformasi krusial.</li>
+                </ul>
+              </div>
+            </div>
+          `;
+        } else {
+          container.innerHTML = `<div class="py-10 text-center text-slate-500 text-sm border rounded-xl bg-slate-50">Belum ada dokumen informasi publik pada kategori ini.</div>`;
+        }
         return;
       }
 
