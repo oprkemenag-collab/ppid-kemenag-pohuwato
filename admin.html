@@ -187,7 +187,7 @@
             <thead class="bg-emerald-50 text-kemenag-dark font-bold">
               <tr>
                 <th class="p-3">No. Registrasi</th>
-                <th class="p-3">Pemohon</th>
+                <th class="p-3">Pemohon & KTP</th>
                 <th class="p-3">Rincian Informasi</th>
                 <th class="p-3">Status</th>
                 <th class="p-3 text-center">Tindak Lanjut</th>
@@ -334,6 +334,10 @@
 
     let adminDIPList = [];
 
+    function getAdminToken() {
+      return sessionStorage.getItem('ppid_admin_token') || '';
+    }
+
     function updateSubKelompokOptions(katSelectId, subSelectId, selectedValue = '') {
       const kat = document.getElementById(katSelectId).value;
       const subSelect = document.getElementById(subSelectId);
@@ -347,7 +351,8 @@
     window.addEventListener('DOMContentLoaded', () => {
       updateSubKelompokOptions('select-kategori-dip', 'select-subkelompok-dip');
       const savedUser = sessionStorage.getItem('ppid_admin_user');
-      if (savedUser) {
+      const savedToken = getAdminToken();
+      if (savedUser && savedToken) {
         document.getElementById('login-section').classList.add('hidden');
         document.getElementById('dashboard-section').classList.remove('hidden');
         document.getElementById('admin-greeting').textContent = `Petugas: ${savedUser}`;
@@ -371,6 +376,7 @@
         const json = await res.json();
         if (json.status === 'success') {
           sessionStorage.setItem('ppid_admin_user', json.nama || username);
+          sessionStorage.setItem('ppid_admin_token', json.token || '');
           document.getElementById('login-section').classList.add('hidden');
           document.getElementById('dashboard-section').classList.remove('hidden');
           document.getElementById('admin-greeting').textContent = `Petugas: ${json.nama || username}`;
@@ -387,6 +393,7 @@
 
     function logoutAdmin() {
       sessionStorage.removeItem('ppid_admin_user');
+      sessionStorage.removeItem('ppid_admin_token');
       location.reload();
     }
 
@@ -423,6 +430,7 @@
       const formData = new FormData(e.target);
       const payload = Object.fromEntries(formData.entries());
       payload.action = 'tambahDIP';
+      payload.token = getAdminToken();
       payload.unit_kerja = '';
 
       if (file) {
@@ -528,6 +536,7 @@
 
       const payload = {
         action: 'editDIP',
+        token: getAdminToken(),
         id: document.getElementById('edit-dip-id').value,
         judul_lama: document.getElementById('edit-dip-judul-lama').value,
         kategori: document.getElementById('edit-dip-kategori').value,
@@ -565,6 +574,7 @@
           method: 'POST',
           body: JSON.stringify({
             action: 'hapusDIP',
+            token: getAdminToken(),
             id: item.ID || '',
             judul: item.Judul_Informasi || ''
           })
@@ -580,19 +590,23 @@
       }
     }
 
-    // PERMOHONAN & KEBERATAN ADMIN
+    // PERMOHONAN & KEBERATAN ADMIN (TERPROTEKSI TOKEN)
     async function loadAdminPermohonan() {
       const tbody = document.getElementById('admin-tbody-permohonan');
       tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center text-slate-500">Memuat data permohonan...</td></tr>';
       try {
-        const res = await fetch(`${GAS_URL}?action=getAdminData`);
+        const res = await fetch(`${GAS_URL}?action=getAdminData&token=${encodeURIComponent(getAdminToken())}`);
         const json = await res.json();
         if (json.status === 'success') {
           const list = json.permohonan || [];
           tbody.innerHTML = list.length ? list.map(p => `
             <tr>
               <td class="p-3 font-bold text-kemenag-dark">${p.No_Registrasi}</td>
-              <td class="p-3"><div>${p.Nama}</div><div class="text-[11px] text-slate-500">${p.No_HP}</div></td>
+              <td class="p-3">
+                <div class="font-semibold">${p.Nama}</div>
+                <div class="text-[11px] text-slate-500">NIK: ${p.NIK || '-'} • HP: ${p.No_HP}</div>
+                ${p.Link_KTP ? `<a href="${p.Link_KTP}" target="_blank" class="text-[11px] text-emerald-700 underline font-semibold">Lihat Berkas KTP ↗</a>` : ''}
+              </td>
               <td class="p-3">${p.Rincian_Informasi}</td>
               <td class="p-3"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">${p.Status}</span></td>
               <td class="p-3 text-center">
@@ -600,6 +614,8 @@
               </td>
             </tr>
           `).join('') : '<tr><td colspan="5" class="p-6 text-center text-slate-500">Belum ada permohonan masuk.</td></tr>';
+        } else {
+          tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-red-500">${json.message}</td></tr>`;
         }
       } catch (err) {
         tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center text-red-500">Gagal memuat data.</td></tr>';
@@ -610,7 +626,7 @@
       const tbody = document.getElementById('admin-tbody-keberatan');
       tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center text-slate-500">Memuat data keberatan...</td></tr>';
       try {
-        const res = await fetch(`${GAS_URL}?action=getAdminData`);
+        const res = await fetch(`${GAS_URL}?action=getAdminData&token=${encodeURIComponent(getAdminToken())}`);
         const json = await res.json();
         if (json.status === 'success') {
           const list = json.keberatan || [];
@@ -625,6 +641,8 @@
               </td>
             </tr>
           `).join('') : '<tr><td colspan="5" class="p-6 text-center text-slate-500">Belum ada pengajuan keberatan.</td></tr>';
+        } else {
+          tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-red-500">${json.message}</td></tr>`;
         }
       } catch (err) {
         tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center text-red-500">Gagal memuat data.</td></tr>';
@@ -641,6 +659,7 @@
           method: 'POST',
           body: JSON.stringify({
             action: 'updateStatus',
+            token: getAdminToken(),
             jenis,
             no_reg: noReg,
             status_baru: statusBaru,
@@ -651,6 +670,8 @@
         if (json.status === 'success') {
           alert('Status berhasil diperbarui.');
           jenis === 'Permohonan' ? loadAdminPermohonan() : loadAdminKeberatan();
+        } else {
+          alert(json.message || 'Gagal memperbarui status.');
         }
       } catch (err) {
         alert('Gagal memperbarui status.');
@@ -669,6 +690,7 @@
       const formData = new FormData(e.target);
       const payload = Object.fromEntries(formData.entries());
       payload.action = 'tambahDokumenPPID';
+      payload.token = getAdminToken();
 
       const base64 = await toBase64(file);
       payload.fileBase64 = base64.split(',')[1];
@@ -681,6 +703,8 @@
         if (json.status === 'success') {
           alert('Dokumen PPID berhasil diunggah!');
           e.target.reset();
+        } else {
+          alert(json.message || 'Gagal mengunggah.');
         }
       } catch (err) {
         alert('Gagal mengunggah.');
