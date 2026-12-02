@@ -13,6 +13,16 @@
     .bg-kemenag-main { background-color: #146C38; }
     .text-kemenag-dark { color: #0B5E2B; }
     .bg-kemenag-gold { background-color: #F5C518; }
+
+    @keyframes marquee {
+      0%   { transform: translateX(0%); }
+      100% { transform: translateX(-100%); }
+    }
+    .animate-marquee {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marquee 32s linear infinite;
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
@@ -42,6 +52,7 @@
 
     </div>
   </div>
+
   <!-- NAVBAR -->
   <header class="bg-white shadow-sm sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
@@ -115,6 +126,12 @@
 
     <!-- MENU DROPDOWN MOBILE -->
     <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 py-4 space-y-2 text-sm font-semibold text-slate-700 shadow-lg">
+      <!-- Jam Digital Versi Mobile -->
+      <div class="flex items-center justify-between bg-emerald-50 text-kemenag-dark px-3 py-2 rounded-lg text-xs font-semibold">
+        <span id="tanggal-mobile">Memuat tanggal...</span>
+        <span id="jam-mobile" class="font-mono font-bold">00:00:00 WITA</span>
+      </div>
+
       <a href="#" onclick="kembaliKeBeranda(); toggleMobileMenu()" class="block px-3 py-2 rounded-lg bg-emerald-50 text-kemenag-dark">Beranda</a>
       <button onclick="openModal('modal-profil'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-50">Profil PPID</button>
       
@@ -235,7 +252,7 @@
     </main>
   </div>
 
-  <!-- ================= TAMPILAN 2: HALAMAN DAFTAR INFORMASI PUBLIK TERKELOMPOK (SEPERTI REFERENSI) ================= -->
+  <!-- ================= TAMPILAN 2: HALAMAN DAFTAR INFORMASI PUBLIK TERKELOMPOK ================= -->
   <section id="view-dip-page" class="hidden flex-grow max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
     <!-- Tombol Kembali & Navigasi Kategori -->
     <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
@@ -250,7 +267,7 @@
       </div>
     </div>
 
-    <!-- Kontainer Utama Halaman DIP (Persis Gaya Referensi) -->
+    <!-- Kontainer Utama Halaman DIP -->
     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
       <!-- Judul Halaman & Metadata -->
       <div class="border-b border-slate-200 pb-5 mb-6">
@@ -519,12 +536,48 @@
     </div>
   </div>
 
-  <!-- SCRIPT INTEGRASI GOOGLE APPS SCRIPT -->
+  <!-- SCRIPT INTEGRASI GOOGLE APPS SCRIPT & JAM DIGITAL -->
   <script>
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbzICiCpl9CjR59B1LwcoRHO7V8_uorQPgTQILwzz6kRvDd6EPB8xtxnM5dXrioFmx_j/exec';
     let dataDIPCache = [];
     let dataDokPPIDCache = [];
     let kategoriDIPAktif = '';
+
+    // JAM DIGITAL & TANGGAL REAL-TIME (WITA)
+    function updateJamDigital() {
+      const sekarang = new Date();
+
+      const opsiTanggal = {
+        timeZone: 'Asia/Makassar',
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      };
+      const tanggalTeks = new Intl.DateTimeFormat('id-ID', opsiTanggal).format(sekarang);
+
+      const opsiJam = {
+        timeZone: 'Asia/Makassar',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      };
+      const jamTeks = new Intl.DateTimeFormat('id-ID', opsiJam).format(sekarang).replace(/\./g, ':');
+
+      const elTanggal = document.getElementById('tanggal-sekarang');
+      const elJam = document.getElementById('jam-digital');
+      const elTanggalMobile = document.getElementById('tanggal-mobile');
+      const elJamMobile = document.getElementById('jam-mobile');
+
+      if (elTanggal) elTanggal.textContent = tanggalTeks;
+      if (elJam) elJam.textContent = `${jamTeks} WITA`;
+      if (elTanggalMobile) elTanggalMobile.textContent = tanggalTeks;
+      if (elJamMobile) elJamMobile.textContent = `${jamTeks} WITA`;
+    }
+
+    updateJamDigital();
+    setInterval(updateJamDigital, 1000);
 
     function toggleMobileMenu() {
       document.getElementById('mobile-menu').classList.toggle('hidden');
@@ -549,7 +602,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // BUKA HALAMAN DAFTAR INFORMASI PUBLIK (GAYA REFERENSI)
+    // BUKA HALAMAN DAFTAR INFORMASI PUBLIK TERKELOMPOK
     async function bukaHalamanDIP(kategori) {
       kategoriDIPAktif = kategori;
       document.getElementById('view-beranda').classList.add('hidden');
@@ -558,7 +611,6 @@
 
       document.getElementById('page-dip-title').textContent = kategori || 'Daftar Informasi Publik (DIP)';
 
-      // Highlight tombol tab kategori aktif
       const tabs = {
         '': 'tab-page-all',
         'Informasi Berkala': 'tab-page-berkala',
@@ -599,19 +651,19 @@
       const container = document.getElementById('container-dip-grouped');
       const keyword = (document.getElementById('search-dip-page').value || '').toLowerCase();
 
-      // Filter berdasarkan kategori & pencarian
       const filtered = dataDIPCache.filter(item => {
         const matchKat = !kategoriDIPAktif || item.Kategori === kategoriDIPAktif;
         const matchText =
           (item.Judul_Informasi || '').toLowerCase().includes(keyword) ||
-          (item.Sub_Kelompok || '').toLowerCase().includes(keyword) ||
-          (item.Unit_Kerja || '').toLowerCase().includes(keyword);
+          (item.Sub_Kelompok || '').toLowerCase().includes(keyword);
         return matchKat && matchText;
       });
 
       document.getElementById('page-dip-count').textContent = `📄 ${filtered.length} Dokumen Tersedia`;
       if (filtered.length > 0 && filtered[filtered.length - 1].Tanggal_Upload) {
-        document.getElementById('page-dip-updated').textContent = `📅 Update: ${filtered[filtered.length - 1].Tanggal_Upload}`;
+        const rawTgl = String(filtered[filtered.length - 1].Tanggal_Upload);
+        const tglBersih = rawTgl.includes('T') ? rawTgl.split('T')[0] : rawTgl;
+        document.getElementById('page-dip-updated').textContent = `📅 Update: ${tglBersih}`;
       }
 
       if (!filtered.length) {
@@ -627,7 +679,6 @@
         groups[grpName].push(item);
       });
 
-      // Urutkan nama sub-kelompok secara alfabetis (A., B., C...)
       const sortedGroupNames = Object.keys(groups).sort((a, b) => a.localeCompare(b));
 
       container.innerHTML = sortedGroupNames.map(groupTitle => {
@@ -638,7 +689,7 @@
               <span class="font-semibold text-slate-800 mr-1">${idx + 1}.</span>
               <span>${doc.Judul_Informasi || '-'}</span>
               <div class="text-[11px] text-slate-400 mt-0.5 pl-4">
-                ${doc.Unit_Kerja ? `Unit: ${doc.Unit_Kerja}` : ''} ${doc.Tahun ? `• Tahun ${doc.Tahun}` : ''}
+                ${doc.Tahun ? `Tahun ${doc.Tahun}` : ''}${doc.Ringkasan ? ` • ${doc.Ringkasan}` : ''}
               </div>
             </div>
             <div class="shrink-0">
