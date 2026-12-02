@@ -107,9 +107,7 @@
 
           <div>
             <label class="font-semibold block mb-1">Sub-Kelompok Informasi (Sesuai Standar UU KIP) *</label>
-            <select name="sub_kelompok" id="select-subkelompok-dip" required class="w-full border rounded-xl px-3 py-2.5 bg-white">
-              <!-- Diisi otomatis oleh JavaScript -->
-            </select>
+            <select name="sub_kelompok" id="select-subkelompok-dip" required class="w-full border rounded-xl px-3 py-2.5 bg-white"></select>
             <p class="text-[11px] text-slate-400 mt-1">Menentukan judul bagian berhuruf (A, B, C...) pada halaman publik.</p>
           </div>
 
@@ -121,17 +119,6 @@
           <div>
             <label class="font-semibold block mb-1">Ringkasan Isi Materi (Opsional)</label>
             <textarea name="ringkasan" rows="2" placeholder="Keterangan singkat mengenai isi dokumen..." class="w-full border rounded-xl px-3 py-2.5"></textarea>
-          </div>
-
-          <div>
-            <label class="font-semibold block mb-1">Unit Kerja / Seksi Pengelola *</label>
-            <select name="unit_kerja" required class="w-full border rounded-xl px-3 py-2.5 bg-white">
-              <option value="Subbag Tata Usaha">Subbag Tata Usaha</option>
-              <option value="Seksi Bimas Islam">Seksi Bimas Islam</option>
-              <option value="Seksi Pendidikan Madrasah (PENDMA)">Seksi Pendidikan Madrasah (PENDMA)</option>
-              <option value="Seksi Pendidikan Agama dan Keagamaan Islam (PAPKIS)">Seksi Pendidikan Agama dan Keagamaan Islam (PAPKIS)</option>
-              <option value="Penyelenggara Zakat & Wakaf">Penyelenggara Zakat & Wakaf</option>
-            </select>
           </div>
 
           <div class="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-300 space-y-3">
@@ -163,7 +150,7 @@
         </div>
 
         <div class="flex flex-col sm:flex-row gap-3">
-          <input type="text" id="admin-search-dip" onkeyup="renderAdminDIP()" placeholder="Cari judul, sub-kelompok, atau unit kerja..." class="flex-1 border rounded-xl px-4 py-2 text-sm">
+          <input type="text" id="admin-search-dip" onkeyup="renderAdminDIP()" placeholder="Cari judul atau sub-kelompok..." class="flex-1 border rounded-xl px-4 py-2 text-sm">
           <select id="admin-filter-kat" onchange="renderAdminDIP()" class="border rounded-xl px-4 py-2 text-sm bg-white">
             <option value="">Semua Kategori</option>
             <option value="Informasi Berkala">Informasi Berkala</option>
@@ -178,13 +165,12 @@
               <tr>
                 <th class="p-3">Kategori & Sub-Kelompok</th>
                 <th class="p-3">Judul Informasi</th>
-                <th class="p-3">Unit Kerja</th>
                 <th class="p-3">Tahun</th>
                 <th class="p-3 text-center">Aksi</th>
               </tr>
             </thead>
             <tbody id="admin-tbody-dip" class="divide-y">
-              <tr><td colspan="5" class="p-6 text-center text-slate-500">Memuat data...</td></tr>
+              <tr><td colspan="4" class="p-6 text-center text-slate-500">Memuat data...</td></tr>
             </tbody>
           </table>
         </div>
@@ -305,16 +291,6 @@
           <input type="text" id="edit-dip-judul" required class="w-full border rounded-xl px-3 py-2">
         </div>
         <div>
-          <label class="font-semibold block mb-1">Unit Kerja *</label>
-          <select id="edit-dip-unit" class="w-full border rounded-xl px-3 py-2 bg-white">
-            <option value="Subbag Tata Usaha">Subbag Tata Usaha</option>
-            <option value="Seksi Bimas Islam">Seksi Bimas Islam</option>
-            <option value="Seksi Pendidikan Madrasah (PENDMA)">Seksi Pendidikan Madrasah (PENDMA)</option>
-            <option value="Seksi Pendidikan Agama dan Keagamaan Islam (PAPKIS)">Seksi Pendidikan Agama dan Keagamaan Islam (PAPKIS)</option>
-            <option value="Penyelenggara Zakat & Wakaf">Penyelenggara Zakat & Wakaf</option>
-          </select>
-        </div>
-        <div>
           <label class="font-semibold block mb-1">Tautan File</label>
           <input type="url" id="edit-dip-link" class="w-full border rounded-xl px-3 py-2 text-xs">
         </div>
@@ -326,7 +302,6 @@
   <script>
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbzICiCpl9CjR59B1LwcoRHO7V8_uorQPgTQILwzz6kRvDd6EPB8xtxnM5dXrioFmx_j/exec';
 
-    // DAFTAR STANDAR SUB-KELOMPOK BERDASARKAN UU NO. 14/2008 & PERKI NO. 1/2021
     const SUB_KELOMPOK_MAP = {
       'Informasi Berkala': [
         'A. Profil Badan Publik (Kemenag Kab. Pohuwato)',
@@ -358,7 +333,6 @@
 
     let adminDIPList = [];
 
-    // Isi dropdown Sub-Kelompok secara dinamis saat Kategori berubah
     function updateSubKelompokOptions(katSelectId, subSelectId, selectedValue = '') {
       const kat = document.getElementById(katSelectId).value;
       const subSelect = document.getElementById(subSelectId);
@@ -369,7 +343,6 @@
       ).join('');
     }
 
-    // Inisialisasi awal dropdown saat halaman dimuat
     window.addEventListener('DOMContentLoaded', () => {
       updateSubKelompokOptions('select-kategori-dip', 'select-subkelompok-dip');
       const savedUser = sessionStorage.getItem('ppid_admin_user');
@@ -431,7 +404,7 @@
       if (tabId === 'tab-keberatan') loadAdminKeberatan();
     }
 
-    // SIMPAN DIP BARU
+    // SIMPAN DIP BARU (UNIT KERJA DIKOSONGKAN OTOMATIS)
     async function simpanDIP(e) {
       e.preventDefault();
       const btn = document.getElementById('btn-simpan-dip');
@@ -439,7 +412,7 @@
       const file = fileInput.files[0];
 
       if (file && file.size > 5 * 1024 * 1024) {
-        alert('Ukuran file maksimal 5MB. Untuk file lebih besar, unggah ke Google Drive lalu tempel tautannya.');
+        alert('Ukuran file maksimal 5MB.');
         return;
       }
 
@@ -449,6 +422,7 @@
       const formData = new FormData(e.target);
       const payload = Object.fromEntries(formData.entries());
       payload.action = 'tambahDIP';
+      payload.unit_kerja = '';
 
       if (file) {
         const base64 = await toBase64(file);
@@ -478,7 +452,7 @@
     // KELOLA DIP (BACA, EDIT, HAPUS)
     async function loadAdminDIP() {
       const tbody = document.getElementById('admin-tbody-dip');
-      tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center text-slate-500">Memuat daftar DIP...</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="4" class="p-6 text-center text-slate-500">Memuat daftar DIP...</td></tr>';
       try {
         const res = await fetch(`${GAS_URL}?action=getDIP`);
         const json = await res.json();
@@ -487,7 +461,7 @@
           renderAdminDIP();
         }
       } catch (err) {
-        tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center text-red-500">Gagal memuat data.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4" class="p-6 text-center text-red-500">Gagal memuat data.</td></tr>';
       }
     }
 
@@ -499,13 +473,12 @@
       const filtered = adminDIPList.filter(item => {
         const matchKat = !kat || item.Kategori === kat;
         const matchQ = (item.Judul_Informasi || '').toLowerCase().includes(q) ||
-                       (item.Sub_Kelompok || '').toLowerCase().includes(q) ||
-                       (item.Unit_Kerja || '').toLowerCase().includes(q);
+                       (item.Sub_Kelompok || '').toLowerCase().includes(q);
         return matchKat && matchQ;
       });
 
       if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center text-slate-500">Tidak ada data DIP ditemukan.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4" class="p-6 text-center text-slate-500">Tidak ada data DIP ditemukan.</td></tr>';
         return;
       }
 
@@ -516,7 +489,6 @@
             <div class="text-[11px] font-semibold text-slate-600 mt-1">${item.Sub_Kelompok || '-'}</div>
           </td>
           <td class="p-3 font-medium text-slate-800">${item.Judul_Informasi || '-'}</td>
-          <td class="p-3 text-slate-600">${item.Unit_Kerja || '-'}</td>
           <td class="p-3 text-slate-600">${item.Tahun || '-'}</td>
           <td class="p-3 text-center space-x-1 whitespace-nowrap">
             <button onclick='bukaModalEditDIP(${JSON.stringify(item).replace(/'/g, "&#39;")})' class="px-2.5 py-1 bg-amber-100 text-amber-800 rounded-lg font-bold text-xs hover:bg-amber-200">Edit</button>
@@ -532,7 +504,6 @@
       updateSubKelompokOptions('edit-dip-kategori', 'edit-dip-subkelompok', item.Sub_Kelompok);
       document.getElementById('edit-dip-tahun').value = item.Tahun || 2026;
       document.getElementById('edit-dip-judul').value = item.Judul_Informasi || '';
-      document.getElementById('edit-dip-unit').value = item.Unit_Kerja || 'Subbag Tata Usaha';
       document.getElementById('edit-dip-link').value = item.Tautan_File || '';
       document.getElementById('modal-edit-dip').classList.remove('hidden');
       document.getElementById('modal-edit-dip').classList.add('flex');
@@ -556,7 +527,7 @@
         sub_kelompok: document.getElementById('edit-dip-subkelompok').value,
         tahun: document.getElementById('edit-dip-tahun').value,
         judul: document.getElementById('edit-dip-judul').value,
-        unit_kerja: document.getElementById('edit-dip-unit').value,
+        unit_kerja: '',
         tautan_file: document.getElementById('edit-dip-link').value
       };
 
