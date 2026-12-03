@@ -338,6 +338,65 @@
     </div>
   </div>
 
+  <!-- MODAL TINDAK LANJUT TIKET (PENGGANTI PROMPT BAWAAN BROWSER) -->
+  <div id="modal-proses-tiket" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="p-4 bg-kemenag-dark text-white flex justify-between items-center">
+        <h3 class="font-bold text-base">Tindak Lanjut Layanan</h3>
+        <button onclick="tutupModalTiket()" class="text-2xl leading-none">&times;</button>
+      </div>
+      <form onsubmit="simpanStatusTiket(event)" class="p-5 space-y-3 text-sm">
+        <input type="hidden" id="tiket-jenis">
+        <div>
+          <label class="font-semibold block mb-1">Nomor Registrasi</label>
+          <input type="text" id="tiket-noreg" readonly class="w-full border rounded-xl px-3 py-2 bg-slate-100 font-bold text-kemenag-dark">
+        </div>
+        <div>
+          <label class="font-semibold block mb-1">Status Penyelesaian *</label>
+          <select id="tiket-status-baru" required class="w-full border rounded-xl px-3 py-2 bg-white">
+            <option value="Sedang Diproses">Sedang Diproses</option>
+            <option value="Selesai - Diberikan Seluruhnya">Selesai - Diberikan Seluruhnya</option>
+            <option value="Selesai - Diberikan Sebagian">Selesai - Diberikan Sebagian</option>
+            <option value="Ditolak (Informasi Dikecualikan)">Ditolak (Informasi Dikecualikan)</option>
+          </select>
+        </div>
+        <div>
+          <label class="font-semibold block mb-1">Tautan File Jawaban / Surat Tanggapan (Google Drive)</label>
+          <input type="url" id="tiket-link-jawaban" placeholder="https://drive.google.com/..." class="w-full border rounded-xl px-3 py-2 text-xs">
+          <p class="text-[11px] text-slate-400 mt-1">Opsional. Jika diisi, pemohon dapat langsung mengunduh jawaban lewat menu Cek Status.</p>
+        </div>
+        <button type="submit" id="btn-simpan-tiket" class="w-full bg-kemenag-main hover:bg-kemenag-dark text-white font-bold py-2.5 rounded-xl transition">
+          Perbarui Status Tiket
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFIKASI ADMIN (POJOK KANAN ATAS) -->
+  <div id="admin-toast" class="fixed top-5 right-5 z-[70] hidden max-w-sm w-full bg-white rounded-xl shadow-2xl border-l-4 border-[#146C38] p-4 flex items-start gap-3 transition-all">
+    <div id="toast-icon" class="w-7 h-7 rounded-full bg-emerald-100 text-[#146C38] flex items-center justify-center font-bold text-sm shrink-0">✓</div>
+    <div class="flex-1 text-xs">
+      <div id="toast-title" class="font-bold text-slate-800 text-sm">Berhasil</div>
+      <div id="toast-msg" class="text-slate-600 mt-0.5"></div>
+    </div>
+    <button onclick="document.getElementById('admin-toast').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 text-lg leading-none">&times;</button>
+  </div>
+
+  <!-- MODAL KONFIRMASI HAPUS KUSTOM -->
+  <div id="modal-konfirmasi-admin" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-[65] p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4 border-t-4 border-red-600">
+      <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto text-xl font-extrabold">!</div>
+      <div class="space-y-1">
+        <h3 class="font-bold text-base text-slate-800">Konfirmasi Hapus</h3>
+        <p id="konfirmasi-pesan" class="text-xs text-slate-600 leading-relaxed"></p>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="tutupKonfirmasiAdmin()" class="flex-1 py-2 rounded-xl border text-xs font-bold text-slate-600 hover:bg-slate-50">Batal</button>
+        <button type="button" id="btn-ya-hapus" class="flex-1 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbzICiCpl9CjR59B1LwcoRHO7V8_uorQPgTQILwzz6kRvDd6EPB8xtxnM5dXrioFmx_j/exec';
 
@@ -371,6 +430,49 @@
     };
 
     let adminDIPList = [];
+    let toastTimeout = null;
+
+    // ================= TOAST & KONFIRMASI KUSTOM ADMIN =================
+    function showToast(pesan, tipe = 'success', judul = '') {
+      const toast = document.getElementById('admin-toast');
+      const icon = document.getElementById('toast-icon');
+      const titleEl = document.getElementById('toast-title');
+      const msgEl = document.getElementById('toast-msg');
+
+      titleEl.textContent = judul || (tipe === 'error' ? 'Terjadi Kesalahan' : 'Berhasil');
+      msgEl.textContent = pesan;
+
+      if (tipe === 'error') {
+        toast.className = 'fixed top-5 right-5 z-[70] max-w-sm w-full bg-white rounded-xl shadow-2xl border-l-4 border-red-600 p-4 flex items-start gap-3';
+        icon.className = 'w-7 h-7 rounded-full bg-red-100 text-red-600 flex items-center justify-center font-bold text-sm shrink-0';
+        icon.textContent = '!';
+      } else {
+        toast.className = 'fixed top-5 right-5 z-[70] max-w-sm w-full bg-white rounded-xl shadow-2xl border-l-4 border-[#146C38] p-4 flex items-start gap-3';
+        icon.className = 'w-7 h-7 rounded-full bg-emerald-100 text-[#146C38] flex items-center justify-center font-bold text-sm shrink-0';
+        icon.textContent = '✓';
+      }
+
+      toast.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.add('hidden'), 4500);
+    }
+
+    function konfirmasiHapus(pesan, onConfirm) {
+      const modal = document.getElementById('modal-konfirmasi-admin');
+      document.getElementById('konfirmasi-pesan').textContent = pesan;
+      const btnYa = document.getElementById('btn-ya-hapus');
+      btnYa.onclick = () => {
+        tutupKonfirmasiAdmin();
+        onConfirm();
+      };
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function tutupKonfirmasiAdmin() {
+      document.getElementById('modal-konfirmasi-admin').classList.add('hidden');
+      document.getElementById('modal-konfirmasi-admin').classList.remove('flex');
+    }
 
     function getAdminToken() {
       return sessionStorage.getItem('ppid_admin_token') || '';
@@ -418,11 +520,12 @@
           document.getElementById('login-section').classList.add('hidden');
           document.getElementById('dashboard-section').classList.remove('hidden');
           document.getElementById('admin-greeting').textContent = `Petugas: ${json.nama || username}`;
+          showToast(`Selamat datang kembali, ${json.nama || username}!`, 'success', 'Login Berhasil');
         } else {
-          alert(json.message || 'Username atau password salah.');
+          showToast(json.message || 'Username atau password salah.', 'error', 'Login Gagal');
         }
       } catch (err) {
-        alert('Gagal terhubung ke server GAS.');
+        showToast('Gagal terhubung ke server Google Apps Script.', 'error', 'Koneksi Gagal');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Masuk ke Dashboard';
@@ -459,7 +562,7 @@
       const file = fileInput.files[0];
 
       if (file && file.size > 5 * 1024 * 1024) {
-        alert('Ukuran file maksimal 5MB.');
+        showToast('Ukuran file maksimal 5MB. Untuk file lebih besar, unggah ke Google Drive lalu tempel tautannya.', 'error', 'File Terlalu Besar');
         return;
       }
 
@@ -483,14 +586,14 @@
         const res = await fetch(GAS_URL, { method: 'POST', body: JSON.stringify(payload) });
         const json = await res.json();
         if (json.status === 'success') {
-          alert('Dokumen berhasil dipublikasikan ke halaman web!');
+          showToast('Dokumen berhasil dipublikasikan ke halaman web!', 'success', 'DIP Terbit');
           e.target.reset();
           updateSubKelompokOptions('select-kategori-dip', 'select-subkelompok-dip');
         } else {
-          alert('Gagal menyimpan: ' + json.message);
+          showToast(json.message || 'Gagal menyimpan data.', 'error');
         }
       } catch (err) {
-        alert('Terjadi kesalahan koneksi.');
+        showToast('Terjadi kesalahan koneksi ke server.', 'error');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Simpan & Publikasikan ke Web';
@@ -591,42 +694,45 @@
         const json = await res.json();
         if (json.status === 'success') {
           closeEditModal();
+          showToast('Perubahan dokumen DIP berhasil disimpan.');
           loadAdminDIP();
         } else {
-          alert('Gagal memperbarui: ' + json.message);
+          showToast(json.message || 'Gagal memperbarui data.', 'error');
         }
       } catch (err) {
-        alert('Kesalahan jaringan.');
+        showToast('Kesalahan jaringan.', 'error');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Simpan Perubahan';
       }
     }
 
-    async function hapusDIPByIndex(idx) {
+    function hapusDIPByIndex(idx) {
       const item = window._currentFilteredDIP[idx];
       if (!item) return;
-      if (!confirm(`Hapus dokumen "${item.Judul_Informasi}" dari daftar?`)) return;
 
-      try {
-        const res = await fetch(GAS_URL, {
-          method: 'POST',
-          body: JSON.stringify({
-            action: 'hapusDIP',
-            token: getAdminToken(),
-            id: item.ID || '',
-            judul: item.Judul_Informasi || ''
-          })
-        });
-        const json = await res.json();
-        if (json.status === 'success') {
-          loadAdminDIP();
-        } else {
-          alert('Gagal menghapus: ' + json.message);
+      konfirmasiHapus(`Apakah Anda yakin ingin menghapus dokumen "${item.Judul_Informasi}" dari daftar publik?`, async () => {
+        try {
+          const res = await fetch(GAS_URL, {
+            method: 'POST',
+            body: JSON.stringify({
+              action: 'hapusDIP',
+              token: getAdminToken(),
+              id: item.ID || '',
+              judul: item.Judul_Informasi || ''
+            })
+          });
+          const json = await res.json();
+          if (json.status === 'success') {
+            showToast('Dokumen berhasil dihapus dari Daftar Informasi Publik.');
+            loadAdminDIP();
+          } else {
+            showToast(json.message || 'Gagal menghapus dokumen.', 'error');
+          }
+        } catch (err) {
+          showToast('Kesalahan jaringan.', 'error');
         }
-      } catch (err) {
-        alert('Kesalahan jaringan.');
-      }
+      });
     }
 
     // PERMOHONAN & KEBERATAN ADMIN
@@ -649,7 +755,7 @@
               <td class="p-3">${p.Rincian_Informasi}</td>
               <td class="p-3"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">${p.Status}</span></td>
               <td class="p-3 text-center">
-                <button onclick="updateStatusTiket('${p.No_Registrasi}', 'Permohonan')" class="px-3 py-1 bg-kemenag-main text-white rounded-lg text-xs font-bold">Proses</button>
+                <button onclick="bukaModalTiket('${p.No_Registrasi}', 'Permohonan', '${p.Link_Jawaban || ''}')" class="px-3 py-1 bg-kemenag-main text-white rounded-lg text-xs font-bold hover:bg-kemenag-dark">Proses</button>
               </td>
             </tr>
           `).join('') : '<tr><td colspan="5" class="p-6 text-center text-slate-500">Belum ada permohonan masuk.</td></tr>';
@@ -676,7 +782,7 @@
               <td class="p-3"><div>${k.Nama}</div><div class="text-[11px] text-slate-500">${k.Alasan}</div></td>
               <td class="p-3"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">${k.Status}</span></td>
               <td class="p-3 text-center">
-                <button onclick="updateStatusTiket('${k.No_Reg_Keberatan}', 'Keberatan')" class="px-3 py-1 bg-kemenag-main text-white rounded-lg text-xs font-bold">Tanggapi</button>
+                <button onclick="bukaModalTiket('${k.No_Reg_Keberatan}', 'Keberatan', '${k.Link_Tanggapan || ''}')" class="px-3 py-1 bg-kemenag-main text-white rounded-lg text-xs font-bold hover:bg-kemenag-dark">Tanggapi</button>
               </td>
             </tr>
           `).join('') : '<tr><td colspan="5" class="p-6 text-center text-slate-500">Belum ada pengajuan keberatan.</td></tr>';
@@ -688,10 +794,29 @@
       }
     }
 
-    async function updateStatusTiket(noReg, jenis) {
-      const statusBaru = prompt(`Masukkan status baru untuk ${noReg} (Contoh: Diproses / Selesai - Diberikan / Ditolak):`, 'Selesai - Diberikan');
-      if (!statusBaru) return;
-      const linkJawaban = prompt('Masukkan tautan file jawaban di Google Drive (kosongkan jika tidak ada):', '');
+    function bukaModalTiket(noReg, jenis, linkExisting = '') {
+      document.getElementById('tiket-noreg').value = noReg;
+      document.getElementById('tiket-jenis').value = jenis;
+      document.getElementById('tiket-link-jawaban').value = linkExisting;
+      document.getElementById('modal-proses-tiket').classList.remove('hidden');
+      document.getElementById('modal-proses-tiket').classList.add('flex');
+    }
+
+    function tutupModalTiket() {
+      document.getElementById('modal-proses-tiket').classList.add('hidden');
+      document.getElementById('modal-proses-tiket').classList.remove('flex');
+    }
+
+    async function simpanStatusTiket(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-simpan-tiket');
+      const noReg = document.getElementById('tiket-noreg').value;
+      const jenis = document.getElementById('tiket-jenis').value;
+      const statusBaru = document.getElementById('tiket-status-baru').value;
+      const linkJawaban = document.getElementById('tiket-link-jawaban').value.trim();
+
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
 
       try {
         const res = await fetch(GAS_URL, {
@@ -702,18 +827,22 @@
             jenis,
             no_reg: noReg,
             status_baru: statusBaru,
-            link_jawaban: linkJawaban || ''
+            link_jawaban: linkJawaban
           })
         });
         const json = await res.json();
         if (json.status === 'success') {
-          alert('Status berhasil diperbarui.');
+          tutupModalTiket();
+          showToast(`Status tiket ${noReg} berhasil diperbarui menjadi "${statusBaru}".`);
           jenis === 'Permohonan' ? loadAdminPermohonan() : loadAdminKeberatan();
         } else {
-          alert(json.message || 'Gagal memperbarui status.');
+          showToast(json.message || 'Gagal memperbarui status.', 'error');
         }
       } catch (err) {
-        alert('Gagal memperbarui status.');
+        showToast('Gagal terhubung ke server.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Perbarui Status Tiket';
       }
     }
 
@@ -723,6 +852,11 @@
       const btn = document.getElementById('btn-simpan-dokppid');
       const file = document.getElementById('file-dok-ppid').files[0];
       if (!file) return;
+
+      if (file.size > 5 * 1024 * 1024) {
+        showToast('Ukuran dokumen maksimal 5MB.', 'error', 'File Terlalu Besar');
+        return;
+      }
 
       btn.disabled = true;
       btn.textContent = 'Mengunggah...';
@@ -741,13 +875,13 @@
         const res = await fetch(GAS_URL, { method: 'POST', body: JSON.stringify(payload) });
         const json = await res.json();
         if (json.status === 'success') {
-          alert('Dokumen PPID berhasil diunggah!');
+          showToast('Dokumen kelembagaan PPID berhasil diunggah!');
           e.target.reset();
         } else {
-          alert(json.message || 'Gagal mengunggah.');
+          showToast(json.message || 'Gagal mengunggah dokumen.', 'error');
         }
       } catch (err) {
-        alert('Gagal mengunggah.');
+        showToast('Gagal mengunggah dokumen.', 'error');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Unggah Dokumen PPID';
@@ -762,7 +896,7 @@
       if (!file) return;
 
       if (file.size > 3 * 1024 * 1024) {
-        alert('Ukuran gambar maksimal 3MB agar halaman cepat dimuat.');
+        showToast('Ukuran gambar maksimal 3MB agar halaman cepat dimuat.', 'error', 'Gambar Terlalu Besar');
         return;
       }
 
@@ -783,14 +917,14 @@
         const res = await fetch(GAS_URL, { method: 'POST', body: JSON.stringify(payload) });
         const json = await res.json();
         if (json.status === 'success') {
-          alert('Gambar banner berhasil ditambahkan ke slider beranda!');
+          showToast('Gambar banner berhasil ditambahkan ke slider beranda!');
           e.target.reset();
           loadAdminBanner();
         } else {
-          alert('Gagal: ' + json.message);
+          showToast(json.message || 'Gagal menambahkan banner.', 'error');
         }
       } catch (err) {
-        alert('Kesalahan jaringan.');
+        showToast('Kesalahan jaringan.', 'error');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Publikasikan ke Slider Beranda';
@@ -825,18 +959,24 @@
       }
     }
 
-    async function hapusBanner(id) {
-      if (!confirm('Hapus slide banner ini dari beranda?')) return;
-      try {
-        const res = await fetch(GAS_URL, {
-          method: 'POST',
-          body: JSON.stringify({ action: 'hapusBanner', token: getAdminToken(), id })
-        });
-        const json = await res.json();
-        if (json.status === 'success') loadAdminBanner();
-      } catch (err) {
-        alert('Gagal menghapus banner.');
-      }
+    function hapusBanner(id) {
+      konfirmasiHapus('Hapus gambar slide banner ini dari beranda utama?', async () => {
+        try {
+          const res = await fetch(GAS_URL, {
+            method: 'POST',
+            body: JSON.stringify({ action: 'hapusBanner', token: getAdminToken(), id })
+          });
+          const json = await res.json();
+          if (json.status === 'success') {
+            showToast('Slide banner berhasil dihapus.');
+            loadAdminBanner();
+          } else {
+            showToast(json.message || 'Gagal menghapus banner.', 'error');
+          }
+        } catch (err) {
+          showToast('Gagal menghapus banner.', 'error');
+        }
+      });
     }
 
     function toBase64(file) {
