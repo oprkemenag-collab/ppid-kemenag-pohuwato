@@ -1306,5 +1306,35 @@
       });
     }
   </script>
+  <!-- MODAL NOTIFIKASI KUSTOM (MENGGANTIKAN ALERT BAWAAN BROWSER) -->
+  <div id="modal-notif" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-[60] p-4 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden border-t-4 border-[#146C38]" id="notif-card">
+      <div class="p-6 text-center space-y-4">
+        <div id="notif-icon" class="w-14 h-14 rounded-full bg-emerald-100 text-[#146C38] flex items-center justify-center mx-auto text-2xl font-extrabold">
+          ✓
+        </div>
+        <div class="space-y-1.5">
+          <h3 id="notif-title" class="text-lg font-extrabold text-slate-800">Berhasil</h3>
+          <p id="notif-message" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line"></p>
+        </div>
+
+        <!-- Kotak Nomor Registrasi (Muncul Khusus Permohonan & Keberatan) -->
+        <div id="notif-tiket-box" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-2">
+          <div class="text-[11px] font-semibold text-kemenag-dark uppercase tracking-wider">Nomor Registrasi Anda</div>
+          <div class="flex items-center justify-center gap-2">
+            <span id="notif-tiket-kode" class="font-mono font-extrabold text-base text-[#0B5E2B] bg-white px-3 py-1 rounded-lg border border-emerald-200"></span>
+            <button type="button" onclick="salinKodeTiket()" id="btn-salin-tiket" class="bg-[#F5C518] hover:bg-amber-400 text-slate-900 font-bold text-xs px-3 py-1.5 rounded-lg transition">
+              Salin
+            </button>
+          </div>
+          <div class="text-[11px] text-slate-500">Simpan nomor ini untuk melacak status di menu <strong>Cek Status</strong>.</div>
+        </div>
+
+        <button type="button" onclick="tutupNotif()" class="w-full bg-kemenag-main hover:bg-kemenag-dark text-white font-bold py-2.5 rounded-xl text-sm transition">
+          Mengerti
+        </button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
