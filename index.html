@@ -64,12 +64,12 @@
 
       <!-- Menu Navigasi Desktop -->
       <nav class="hidden lg:flex items-center gap-5 text-sm font-semibold text-slate-700">
-        <a href="#" onclick="kembaliKeBeranda()" id="nav-beranda" class="bg-kemenag-main text-white px-4 py-2 rounded-lg">Beranda</a>
+        <a href="#" onclick="kembaliKeBeranda()" class="bg-kemenag-main text-white px-4 py-2 rounded-lg">Beranda</a>
         <button onclick="openModal('modal-profil')" class="hover:text-kemenag-dark transition">Profil PPID</button>
 
         <!-- MENU DAFTAR INFORMASI PUBLIK -->
         <div class="relative group py-2">
-          <button onclick="bukaHalamanDIP('')" id="nav-dip" class="hover:text-kemenag-dark transition flex items-center gap-1">
+          <button onclick="bukaHalamanDIP('')" class="hover:text-kemenag-dark transition flex items-center gap-1">
             Daftar Informasi Publik <span class="text-xs">▾</span>
           </button>
           <div class="absolute left-0 top-full w-64 bg-white rounded-xl shadow-lg border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all p-2 z-50">
@@ -91,9 +91,9 @@
           </div>
         </div>
 
-        <!-- MENU LAYANAN (DIPERBARUI) -->
+        <!-- MENU LAYANAN -->
         <div class="relative group py-2">
-          <button onclick="bukaHalamanLayanan()" id="nav-layanan" class="hover:text-kemenag-dark transition flex items-center gap-1">
+          <button onclick="bukaHalamanLayanan()" class="hover:text-kemenag-dark transition flex items-center gap-1">
             Layanan <span class="text-xs">▾</span>
           </button>
           <div class="absolute left-0 top-full w-64 bg-white rounded-xl shadow-lg border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all p-2 z-50">
@@ -120,7 +120,7 @@
         </div>
 
         <button onclick="openModal('modal-dokumen-ppid')" class="hover:text-kemenag-dark transition">Dokumen PPID</button>
-        <button onclick="bukaHalamanRegulasi()" id="nav-regulasi" class="hover:text-kemenag-dark transition">Regulasi</button>
+        <button onclick="bukaHalamanRegulasi()" class="hover:text-kemenag-dark transition">Regulasi</button>
         <a href="#kontak" class="hover:text-kemenag-dark transition">Kontak</a>
       </nav>
 
@@ -205,14 +205,23 @@
           </div>
         </div>
 
-        <!-- Foto Gedung Kanan -->
+        <!-- SLIDER GAMBAR HERO KANAN (OTOMATIS + MANUAL) -->
         <div class="lg:col-span-6">
-          <div class="relative rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-white group">
-            <img src="assets/depan-kantor.jpeg" alt="Kantor Kementerian Agama Kabupaten Pohuwato" class="w-full h-64 sm:h-80 object-cover object-center group-hover:scale-105 transition duration-500">
-            <div class="absolute bottom-3 left-3 right-3 bg-black/65 backdrop-blur-sm text-white px-4 py-2 rounded-xl flex items-center justify-between text-xs">
-              <span class="font-semibold">📍 Kantor Kemenag & PTSP Kab. Pohuwato</span>
-              <span class="bg-kemenag-gold text-slate-900 font-bold px-2 py-0.5 rounded-md">Marisa</span>
+          <div class="relative rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-slate-900 group">
+            <div id="hero-slider-track" class="relative h-64 sm:h-80 w-full overflow-hidden">
+              <!-- Slide dirender oleh JavaScript -->
             </div>
+
+            <!-- Tombol Navigasi Kiri & Kanan -->
+            <button onclick="geserSlide(-1)" aria-label="Slide Sebelumnya" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 bg-black/50 hover:bg-[#0B5E2B] text-white w-9 h-9 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition shadow">
+              ‹
+            </button>
+            <button onclick="geserSlide(1)" aria-label="Slide Berikutnya" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 bg-black/50 hover:bg-[#0B5E2B] text-white w-9 h-9 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition shadow">
+              ›
+            </button>
+
+            <!-- Titik Indikator Slide -->
+            <div id="hero-slider-dots" class="absolute top-3 right-3 z-20 flex items-center gap-1.5 bg-black/40 px-2.5 py-1 rounded-full backdrop-blur-xs"></div>
           </div>
         </div>
       </div>
@@ -309,7 +318,7 @@
     </div>
   </section>
 
-  <!-- ================= TAMPILAN 3: HALAMAN STANDAR & ALUR LAYANAN PPID (BARU) ================= -->
+  <!-- ================= TAMPILAN 3: HALAMAN STANDAR & ALUR LAYANAN PPID ================= -->
   <section id="view-layanan-page" class="hidden flex-grow max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <button onclick="kembaliKeBeranda()" class="inline-flex items-center gap-2 text-sm font-bold text-kemenag-dark hover:underline">
@@ -329,14 +338,12 @@
     </div>
 
     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-8">
-      <!-- Header -->
       <div class="border-b border-slate-200 pb-5">
         <span class="px-3 py-1 rounded-full bg-emerald-100 text-kemenag-dark font-bold text-xs">Standar Layanan Informasi Publik (Perki No. 1 Tahun 2021)</span>
         <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mt-2">Alur & Tata Cara Layanan Informasi Publik</h2>
         <p class="text-sm text-slate-500 mt-1">Panduan bagi masyarakat untuk memperoleh informasi publik, melacak permohonan, serta mengajukan keberatan pada PPID Kemenag Kab. Pohuwato.</p>
       </div>
 
-      <!-- 4 Langkah Alur Permohonan Informasi -->
       <div>
         <h3 class="font-bold text-base text-kemenag-dark mb-4">A. Mekanisme Permohonan Informasi Publik</h3>
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
@@ -363,7 +370,6 @@
         </div>
       </div>
 
-      <!-- Biaya & Waktu Layanan -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div class="border border-emerald-200 rounded-xl p-5 bg-emerald-50/50 space-y-2">
           <h4 class="font-bold text-sm text-kemenag-dark flex items-center gap-2">💰 Biaya / Tarif Layanan</h4>
@@ -380,7 +386,6 @@
         </div>
       </div>
 
-      <!-- Tombol Aksi Bawah -->
       <div class="pt-2 flex flex-wrap gap-3 border-t border-slate-100">
         <button onclick="openModal('modal-permohonan')" class="bg-kemenag-main hover:bg-kemenag-dark text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition">
           Isi Formulir Permohonan Informasi
@@ -392,7 +397,7 @@
     </div>
   </section>
 
-  <!-- ================= TAMPILAN 4: HALAMAN REGULASI KETERBUKAAN INFORMASI (BARU) ================= -->
+  <!-- ================= TAMPILAN 4: HALAMAN REGULASI KETERBUKAAN INFORMASI ================= -->
   <section id="view-regulasi-page" class="hidden flex-grow max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <button onclick="kembaliKeBeranda()" class="inline-flex items-center gap-2 text-sm font-bold text-kemenag-dark hover:underline">
@@ -465,6 +470,14 @@
 
   <!-- ================= MODAL-MODAL INTERAKTIF ================= -->
 
+  <!-- MODAL PRATINJAU GAMBAR SLIDER -->
+  <div id="modal-preview-banner" onclick="closeModal('modal-preview-banner')" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 p-4 cursor-zoom-out">
+    <div class="max-w-4xl w-full relative" onclick="event.stopPropagation()">
+      <button onclick="closeModal('modal-preview-banner')" class="absolute -top-10 right-0 text-white text-3xl font-bold hover:text-amber-300">&times;</button>
+      <img id="img-preview-banner" src="" alt="Pratinjau Banner" class="w-full max-h-[82vh] object-contain rounded-xl shadow-2xl bg-white">
+    </div>
+  </div>
+
   <!-- MODAL DOKUMEN PPID -->
   <div id="modal-dokumen-ppid" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-2xl">
@@ -502,7 +515,7 @@
     </div>
   </div>
 
-  <!-- MODAL FORM PERMOHONAN INFORMASI (DIPERLENGKAP) -->
+  <!-- MODAL FORM PERMOHONAN INFORMASI -->
   <div id="modal-permohonan" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl">
       <div class="p-5 border-b flex justify-between items-center bg-kemenag-dark text-white rounded-t-2xl">
@@ -625,7 +638,7 @@
     </div>
   </div>
 
-  <!-- MODAL SURVEI KEPUASAN MASYARAKAT (SKM - BARU) -->
+  <!-- MODAL SURVEI KEPUASAN MASYARAKAT (SKM) -->
   <div id="modal-skm" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl">
       <div class="p-5 border-b flex justify-between items-center bg-kemenag-dark text-white rounded-t-2xl">
@@ -691,7 +704,7 @@
     </div>
   </div>
 
-  <!-- SCRIPT INTEGRASI GOOGLE APPS SCRIPT, JAM DIGITAL & REGULASI -->
+  <!-- SCRIPT INTEGRASI GOOGLE APPS SCRIPT, JAM DIGITAL, SLIDER & REGULASI -->
   <script>
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbzICiCpl9CjR59B1LwcoRHO7V8_uorQPgTQILwzz6kRvDd6EPB8xtxnM5dXrioFmx_j/exec';
     let dataDIPCache = [];
@@ -699,7 +712,97 @@
     let kategoriDIPAktif = '';
     let kategoriRegulasiAktif = '';
 
-    // DATA REGULASI KETERBUKAAN INFORMASI PUBLIK
+    // ================= 1. HERO SLIDER (BAWAAN + DINAMIS DARI ADMIN) =================
+    let heroSlides = [
+      {
+        src: 'assets/depan-kantor.jpeg',
+        judul: '📍 Kantor Kemenag & PTSP Kab. Pohuwato',
+        badge: 'Marisa'
+      },
+      {
+        src: 'assets/maklumat.jpeg',
+        judul: '📜 Maklumat Pelayanan Informasi Publik',
+        badge: 'PPID Pohuwato'
+      },
+      {
+        src: 'assets/biaya.jpeg',
+        judul: '💰 Biaya / Tarif Layanan Informasi: GRATIS (Rp 0,-)',
+        badge: 'Transparan'
+      }
+    ];
+    let currentSlideIdx = 0;
+    let slideInterval = null;
+
+    function renderHeroSlider() {
+      const track = document.getElementById('hero-slider-track');
+      const dots = document.getElementById('hero-slider-dots');
+      if (!track || !dots) return;
+
+      track.innerHTML = heroSlides.map((s, idx) => `
+        <div class="hero-slide absolute inset-0 transition-opacity duration-700 ${idx === currentSlideIdx ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}">
+          <img src="${s.src}" alt="${s.judul}" onclick="bukaPreviewBanner('${s.src}')" title="Klik untuk memperbesar gambar" class="w-full h-full object-cover object-center cursor-zoom-in">
+          <div class="absolute bottom-3 left-3 right-3 bg-black/65 backdrop-blur-sm text-white px-4 py-2 rounded-xl flex items-center justify-between text-xs gap-2">
+            <span class="font-semibold truncate">${s.judul}</span>
+            <span class="bg-kemenag-gold text-slate-900 font-bold px-2 py-0.5 rounded-md shrink-0">${s.badge}</span>
+          </div>
+        </div>
+      `).join('');
+
+      dots.innerHTML = heroSlides.map((_, idx) => `
+        <button onclick="pilihSlide(${idx})" class="w-2.5 h-2.5 rounded-full transition ${idx === currentSlideIdx ? 'bg-[#F5C518] scale-110' : 'bg-white/60 hover:bg-white'}"></button>
+      `).join('');
+    }
+
+    function geserSlide(arah) {
+      currentSlideIdx = (currentSlideIdx + arah + heroSlides.length) % heroSlides.length;
+      renderHeroSlider();
+      resetTimerSlide();
+    }
+
+    function pilihSlide(idx) {
+      currentSlideIdx = idx;
+      renderHeroSlider();
+      resetTimerSlide();
+    }
+
+    function resetTimerSlide() {
+      if (slideInterval) clearInterval(slideInterval);
+      slideInterval = setInterval(() => {
+        currentSlideIdx = (currentSlideIdx + 1) % heroSlides.length;
+        renderHeroSlider();
+      }, 5000);
+    }
+
+    function bukaPreviewBanner(src) {
+      document.getElementById('img-preview-banner').src = src;
+      openModal('modal-preview-banner');
+    }
+
+    async function muatBannerTambahanAdmin() {
+      try {
+        const res = await fetch(`${GAS_URL}?action=getBanner`);
+        const json = await res.json();
+        if (json.status === 'success' && Array.isArray(json.data) && json.data.length > 0) {
+          const tambahan = json.data
+            .filter(b => b.Tautan_Gambar)
+            .map(b => ({
+              src: b.Tautan_Gambar,
+              judul: b.Judul || 'Informasi PPID',
+              badge: b.Subjudul || 'Info'
+            }));
+          heroSlides = [...heroSlides, ...tambahan];
+          renderHeroSlider();
+        }
+      } catch (err) {
+        console.log('Menggunakan banner bawaan.');
+      }
+    }
+
+    renderHeroSlider();
+    resetTimerSlide();
+    muatBannerTambahanAdmin();
+
+    // ================= 2. DATA REGULASI KETERBUKAAN INFORMASI PUBLIK =================
     const DATA_REGULASI = [
       {
         kategori: 'UU & PP',
@@ -745,7 +848,7 @@
       }
     ];
 
-    // JAM DIGITAL & TANGGAL REAL-TIME (WITA)
+    // ================= 3. JAM DIGITAL & TANGGAL REAL-TIME (WITA) =================
     function updateJamDigital() {
       const sekarang = new Date();
       const opsiTanggal = {
@@ -796,7 +899,7 @@
       document.getElementById(id).classList.remove('flex');
     }
 
-    // PENGATUR HALAMAN (SPA VIEW SWITCHER)
+    // ================= 4. PENGATUR HALAMAN (SPA VIEW SWITCHER) =================
     function sembunyikanSemuaHalaman() {
       ['view-beranda', 'view-dip-page', 'view-layanan-page', 'view-regulasi-page'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
@@ -873,7 +976,7 @@
       `).join('');
     }
 
-    // HALAMAN DAFTAR INFORMASI PUBLIK TERKELOMPOK
+    // ================= 5. HALAMAN DAFTAR INFORMASI PUBLIK TERKELOMPOK =================
     async function bukaHalamanDIP(kategori) {
       kategoriDIPAktif = kategori;
       sembunyikanSemuaHalaman();
@@ -1011,7 +1114,7 @@
       }).join('');
     }
 
-    // DOKUMEN KELEMBAGAAN PPID
+    // ================= 6. DOKUMEN KELEMBAGAAN PPID =================
     async function loadDataDokPPID() {
       const tbody = document.getElementById('tabel-dokppid-body');
       try {
@@ -1055,7 +1158,7 @@
       renderTabelDokPPID(filtered);
     }
 
-    // KIRIM PERMOHONAN INFORMASI
+    // ================= 7. FORMULIR LAYANAN PUBLIK =================
     async function kirimPermohonan(e) {
       e.preventDefault();
       const btn = document.getElementById('btn-submit-permohonan');
@@ -1100,7 +1203,6 @@
       }
     }
 
-    // KIRIM PENGAJUAN KEBERATAN
     async function kirimKeberatan(e) {
       e.preventDefault();
       const btn = document.getElementById('btn-submit-keberatan');
@@ -1129,7 +1231,6 @@
       }
     }
 
-    // KIRIM SURVEI KEPUASAN MASYARAKAT (SKM)
     async function kirimSKM(e) {
       e.preventDefault();
       const btn = document.getElementById('btn-submit-skm');
@@ -1158,7 +1259,6 @@
       }
     }
 
-    // CEK STATUS TIKET
     async function cekStatusTiket() {
       const tiket = document.getElementById('input-tiket').value.trim();
       const box = document.getElementById('hasil-status');
