@@ -470,6 +470,37 @@
 
   <!-- ================= MODAL-MODAL INTERAKTIF ================= -->
 
+  <!-- MODAL NOTIFIKASI KUSTOM (PENGGANTI ALERT BAWAAN BROWSER) -->
+  <div id="modal-notif" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-[60] p-4 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden border-t-4 border-[#146C38]" id="notif-card">
+      <div class="p-6 text-center space-y-4">
+        <div id="notif-icon" class="w-14 h-14 rounded-full bg-emerald-100 text-[#146C38] flex items-center justify-center mx-auto text-2xl font-extrabold">
+          ✓
+        </div>
+        <div class="space-y-1.5">
+          <h3 id="notif-title" class="text-lg font-extrabold text-slate-800">Berhasil</h3>
+          <p id="notif-message" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line"></p>
+        </div>
+
+        <!-- Kotak Nomor Registrasi -->
+        <div id="notif-tiket-box" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-2">
+          <div class="text-[11px] font-semibold text-kemenag-dark uppercase tracking-wider">Nomor Registrasi Anda</div>
+          <div class="flex items-center justify-center gap-2">
+            <span id="notif-tiket-kode" class="font-mono font-extrabold text-base text-[#0B5E2B] bg-white px-3 py-1 rounded-lg border border-emerald-200"></span>
+            <button type="button" onclick="salinKodeTiket()" id="btn-salin-tiket" class="bg-[#F5C518] hover:bg-amber-400 text-slate-900 font-bold text-xs px-3 py-1.5 rounded-lg transition">
+              Salin
+            </button>
+          </div>
+          <div class="text-[11px] text-slate-500">Simpan nomor ini untuk melacak status di menu <strong>Cek Status</strong>.</div>
+        </div>
+
+        <button type="button" onclick="tutupNotif()" class="w-full bg-kemenag-main hover:bg-kemenag-dark text-white font-bold py-2.5 rounded-xl text-sm transition">
+          Mengerti
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL PRATINJAU GAMBAR SLIDER -->
   <div id="modal-preview-banner" onclick="closeModal('modal-preview-banner')" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 p-4 cursor-zoom-out">
     <div class="max-w-4xl w-full relative" onclick="event.stopPropagation()">
@@ -704,13 +735,59 @@
     </div>
   </div>
 
-  <!-- SCRIPT INTEGRASI GOOGLE APPS SCRIPT, JAM DIGITAL, SLIDER & REGULASI -->
+  <!-- SCRIPT INTEGRASI GOOGLE APPS SCRIPT, NOTIFIKASI KUSTOM, SLIDER & REGULASI -->
   <script>
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbzICiCpl9CjR59B1LwcoRHO7V8_uorQPgTQILwzz6kRvDd6EPB8xtxnM5dXrioFmx_j/exec';
     let dataDIPCache = [];
     let dataDokPPIDCache = [];
     let kategoriDIPAktif = '';
     let kategoriRegulasiAktif = '';
+
+    // ================= NOTIFIKASI KUSTOM PENGGANTI ALERT() =================
+    function tampilNotif({ tipe = 'success', judul = 'Informasi', pesan = '', tiket = '' }) {
+      const modal = document.getElementById('modal-notif');
+      const card = document.getElementById('notif-card');
+      const icon = document.getElementById('notif-icon');
+      const titleEl = document.getElementById('notif-title');
+      const msgEl = document.getElementById('notif-message');
+      const tiketBox = document.getElementById('notif-tiket-box');
+      const tiketKode = document.getElementById('notif-tiket-kode');
+
+      titleEl.textContent = judul;
+      msgEl.textContent = pesan;
+
+      if (tipe === 'error') {
+        card.className = 'bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden border-t-4 border-red-600';
+        icon.className = 'w-14 h-14 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto text-2xl font-extrabold';
+        icon.textContent = '!';
+      } else {
+        card.className = 'bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden border-t-4 border-[#146C38]';
+        icon.className = 'w-14 h-14 rounded-full bg-emerald-100 text-[#146C38] flex items-center justify-center mx-auto text-2xl font-extrabold';
+        icon.textContent = '✓';
+      }
+
+      if (tiket) {
+        tiketBox.classList.remove('hidden');
+        tiketKode.textContent = tiket;
+        document.getElementById('btn-salin-tiket').textContent = 'Salin';
+      } else {
+        tiketBox.classList.add('hidden');
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function tutupNotif() {
+      document.getElementById('modal-notif').classList.add('hidden');
+      document.getElementById('modal-notif').classList.remove('flex');
+    }
+
+    function salinKodeTiket() {
+      const kode = document.getElementById('notif-tiket-kode').textContent;
+      navigator.clipboard.writeText(kode);
+      document.getElementById('btn-salin-tiket').textContent = 'Tersalin ✓';
+    }
 
     // ================= 1. HERO SLIDER (BAWAAN + DINAMIS DARI ADMIN) =================
     let heroSlides = [
@@ -1158,7 +1235,7 @@
       renderTabelDokPPID(filtered);
     }
 
-    // ================= 7. FORMULIR LAYANAN PUBLIK =================
+    // ================= 7. FORMULIR LAYANAN PUBLIK (DENGAN NOTIFIKASI KUSTOM) =================
     async function kirimPermohonan(e) {
       e.preventDefault();
       const btn = document.getElementById('btn-submit-permohonan');
@@ -1166,7 +1243,11 @@
       const file = fileInput.files[0];
 
       if (file && file.size > 2 * 1024 * 1024) {
-        alert('Ukuran file KTP maksimal 2MB.');
+        tampilNotif({
+          tipe: 'error',
+          judul: 'Ukuran Berkas Terlalu Besar',
+          pesan: 'Ukuran file identitas (KTP) maksimal 2MB.'
+        });
         return;
       }
 
@@ -1189,14 +1270,27 @@
         const res = await fetch(GAS_URL, { method: 'POST', body: JSON.stringify(payload) });
         const json = await res.json();
         if (json.status === 'success') {
-          alert(`Permohonan berhasil dikirim!\nSimpan Nomor Registrasi Anda: ${json.no_registrasi}`);
           e.target.reset();
           closeModal('modal-permohonan');
+          tampilNotif({
+            tipe: 'success',
+            judul: 'Permohonan Berhasil Dikirim!',
+            pesan: 'Permohonan informasi Anda telah tercatat dalam sistem PPID Kementerian Agama Kabupaten Pohuwato.',
+            tiket: json.no_registrasi
+          });
         } else {
-          alert('Terjadi kesalahan: ' + json.message);
+          tampilNotif({
+            tipe: 'error',
+            judul: 'Gagal Mengirim Permohonan',
+            pesan: json.message || 'Terjadi kesalahan saat menyimpan data.'
+          });
         }
       } catch (err) {
-        alert('Gagal terhubung ke server.');
+        tampilNotif({
+          tipe: 'error',
+          judul: 'Koneksi Terputus',
+          pesan: 'Gagal terhubung ke server. Periksa koneksi internet Anda.'
+        });
       } finally {
         btn.disabled = false;
         btn.textContent = 'Kirim Permohonan Informasi';
@@ -1217,14 +1311,27 @@
         const res = await fetch(GAS_URL, { method: 'POST', body: JSON.stringify(payload) });
         const json = await res.json();
         if (json.status === 'success') {
-          alert(`Pengajuan keberatan tercatat!\nNomor Registrasi Keberatan: ${json.no_registrasi}`);
           e.target.reset();
           closeModal('modal-keberatan');
+          tampilNotif({
+            tipe: 'success',
+            judul: 'Pengajuan Keberatan Tercatat',
+            pesan: 'Pengajuan keberatan Anda akan segera ditindaklanjuti oleh Atasan PPID.',
+            tiket: json.no_registrasi
+          });
         } else {
-          alert('Gagal: ' + json.message);
+          tampilNotif({
+            tipe: 'error',
+            judul: 'Gagal Mengirim Keberatan',
+            pesan: json.message || 'Terjadi kesalahan pada server.'
+          });
         }
       } catch (err) {
-        alert('Gagal terhubung ke server.');
+        tampilNotif({
+          tipe: 'error',
+          judul: 'Koneksi Terputus',
+          pesan: 'Gagal terhubung ke server. Silakan coba beberapa saat lagi.'
+        });
       } finally {
         btn.disabled = false;
         btn.textContent = 'Kirim Pengajuan Keberatan';
@@ -1245,14 +1352,26 @@
         const res = await fetch(GAS_URL, { method: 'POST', body: JSON.stringify(payload) });
         const json = await res.json();
         if (json.status === 'success') {
-          alert('Terima kasih! Penilaian Survei Kepuasan Anda telah tersimpan.');
           e.target.reset();
           closeModal('modal-skm');
+          tampilNotif({
+            tipe: 'success',
+            judul: 'Terima Kasih!',
+            pesan: 'Penilaian Survei Kepuasan Masyarakat (SKM) Anda telah tersimpan untuk peningkatan kualitas layanan kami.'
+          });
         } else {
-          alert('Gagal menyimpan survei: ' + json.message);
+          tampilNotif({
+            tipe: 'error',
+            judul: 'Gagal Menyimpan Survei',
+            pesan: json.message || 'Terjadi kesalahan saat mengirim penilaian.'
+          });
         }
       } catch (err) {
-        alert('Gagal terhubung ke server.');
+        tampilNotif({
+          tipe: 'error',
+          judul: 'Koneksi Terputus',
+          pesan: 'Gagal terhubung ke server.'
+        });
       } finally {
         btn.disabled = false;
         btn.textContent = 'Kirim Penilaian';
@@ -1263,7 +1382,14 @@
       const tiket = document.getElementById('input-tiket').value.trim();
       const box = document.getElementById('hasil-status');
       const btn = document.getElementById('btn-cek-tiket');
-      if (!tiket) return;
+      if (!tiket) {
+        tampilNotif({
+          tipe: 'error',
+          judul: 'Nomor Registrasi Kosong',
+          pesan: 'Silakan ketikkan nomor registrasi permohonan atau keberatan terlebih dahulu.'
+        });
+        return;
+      }
 
       btn.disabled = true;
       btn.textContent = '...';
@@ -1306,35 +1432,5 @@
       });
     }
   </script>
-  <!-- MODAL NOTIFIKASI KUSTOM (MENGGANTIKAN ALERT BAWAAN BROWSER) -->
-  <div id="modal-notif" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-[60] p-4 backdrop-blur-xs">
-    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden border-t-4 border-[#146C38]" id="notif-card">
-      <div class="p-6 text-center space-y-4">
-        <div id="notif-icon" class="w-14 h-14 rounded-full bg-emerald-100 text-[#146C38] flex items-center justify-center mx-auto text-2xl font-extrabold">
-          ✓
-        </div>
-        <div class="space-y-1.5">
-          <h3 id="notif-title" class="text-lg font-extrabold text-slate-800">Berhasil</h3>
-          <p id="notif-message" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line"></p>
-        </div>
-
-        <!-- Kotak Nomor Registrasi (Muncul Khusus Permohonan & Keberatan) -->
-        <div id="notif-tiket-box" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-2">
-          <div class="text-[11px] font-semibold text-kemenag-dark uppercase tracking-wider">Nomor Registrasi Anda</div>
-          <div class="flex items-center justify-center gap-2">
-            <span id="notif-tiket-kode" class="font-mono font-extrabold text-base text-[#0B5E2B] bg-white px-3 py-1 rounded-lg border border-emerald-200"></span>
-            <button type="button" onclick="salinKodeTiket()" id="btn-salin-tiket" class="bg-[#F5C518] hover:bg-amber-400 text-slate-900 font-bold text-xs px-3 py-1.5 rounded-lg transition">
-              Salin
-            </button>
-          </div>
-          <div class="text-[11px] text-slate-500">Simpan nomor ini untuk melacak status di menu <strong>Cek Status</strong>.</div>
-        </div>
-
-        <button type="button" onclick="tutupNotif()" class="w-full bg-kemenag-main hover:bg-kemenag-dark text-white font-bold py-2.5 rounded-xl text-sm transition">
-          Mengerti
-        </button>
-      </div>
-    </div>
-  </div>
 </body>
 </html>
