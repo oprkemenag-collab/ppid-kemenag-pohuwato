@@ -82,6 +82,9 @@
         <button onclick="switchTab('tab-dok-ppid')" id="btn-tab-dok-ppid" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border hover:bg-emerald-50">
           Dokumen PPID
         </button>
+        <button onclick="switchTab('tab-banner')" id="btn-tab-banner" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border hover:bg-emerald-50">
+          🖼️ Kelola Banner Slider
+        </button>
       </div>
 
       <!-- TAB 1: INPUT INFORMASI PUBLIK (DIP) -->
@@ -256,6 +259,41 @@
           </button>
         </form>
       </section>
+
+      <!-- TAB 6: KELOLA BANNER SLIDER BERANDA -->
+      <section id="tab-banner" class="hidden bg-white rounded-2xl shadow-sm border p-6 space-y-6">
+        <div class="max-w-2xl">
+          <h2 class="text-lg font-bold text-kemenag-dark mb-1">Tambah Gambar Slide Beranda</h2>
+          <p class="text-xs text-slate-500 mb-4">Gambar yang diunggah akan otomatis muncul pada slide beranda utama setelah 3 slide bawaan (Kantor, Maklumat, Biaya Layanan).</p>
+
+          <form id="form-banner" onsubmit="simpanBanner(event)" class="space-y-4 text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="font-semibold block mb-1">Judul Keterangan Banner *</label>
+                <input type="text" name="judul" placeholder="Contoh: Alur Permohonan Informasi Publik" required class="w-full border rounded-xl px-3 py-2.5">
+              </div>
+              <div>
+                <label class="font-semibold block mb-1">Label Lencana (Kanan Bawah) *</label>
+                <input type="text" name="subjudul" value="Info PPID" required class="w-full border rounded-xl px-3 py-2.5">
+              </div>
+            </div>
+            <div>
+              <label class="font-semibold block mb-1">Unggah Gambar Infografis (JPG/PNG/WEBP, Maks 3MB) *</label>
+              <input type="file" id="file-banner" accept=".jpg,.jpeg,.png,.webp" required class="w-full border rounded-xl px-3 py-2 text-xs">
+            </div>
+            <button type="submit" id="btn-simpan-banner" class="bg-kemenag-main hover:bg-kemenag-dark text-white font-bold px-6 py-3 rounded-xl transition">
+              Publikasikan ke Slider Beranda
+            </button>
+          </form>
+        </div>
+
+        <div class="border-t pt-5">
+          <h3 class="font-bold text-sm text-slate-800 mb-3">Banner Tambahan Aktif</h3>
+          <div id="grid-admin-banner" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-xs">
+            <p class="text-slate-500">Memuat daftar banner...</p>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -398,7 +436,7 @@
     }
 
     function switchTab(tabId) {
-      const tabs = ['tab-tambah-dip', 'tab-kelola-dip', 'tab-permohonan', 'tab-keberatan', 'tab-dok-ppid'];
+      const tabs = ['tab-tambah-dip', 'tab-kelola-dip', 'tab-permohonan', 'tab-keberatan', 'tab-dok-ppid', 'tab-banner'];
       tabs.forEach(id => {
         document.getElementById(id).classList.add('hidden');
         const btn = document.getElementById('btn-' + id);
@@ -410,6 +448,7 @@
       if (tabId === 'tab-kelola-dip') loadAdminDIP();
       if (tabId === 'tab-permohonan') loadAdminPermohonan();
       if (tabId === 'tab-keberatan') loadAdminKeberatan();
+      if (tabId === 'tab-banner') loadAdminBanner();
     }
 
     // SIMPAN DIP BARU
@@ -590,7 +629,7 @@
       }
     }
 
-    // PERMOHONAN & KEBERATAN ADMIN (TERPROTEKSI TOKEN)
+    // PERMOHONAN & KEBERATAN ADMIN
     async function loadAdminPermohonan() {
       const tbody = document.getElementById('admin-tbody-permohonan');
       tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center text-slate-500">Memuat data permohonan...</td></tr>';
@@ -678,6 +717,7 @@
       }
     }
 
+    // DOKUMEN KELEMBAGAAN PPID
     async function simpanDokPPID(e) {
       e.preventDefault();
       const btn = document.getElementById('btn-simpan-dokppid');
@@ -711,6 +751,91 @@
       } finally {
         btn.disabled = false;
         btn.textContent = 'Unggah Dokumen PPID';
+      }
+    }
+
+    // KELOLA BANNER SLIDER BERANDA
+    async function simpanBanner(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-simpan-banner');
+      const file = document.getElementById('file-banner').files[0];
+      if (!file) return;
+
+      if (file.size > 3 * 1024 * 1024) {
+        alert('Ukuran gambar maksimal 3MB agar halaman cepat dimuat.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Mengunggah gambar...';
+
+      const formData = new FormData(e.target);
+      const payload = Object.fromEntries(formData.entries());
+      payload.action = 'tambahBanner';
+      payload.token = getAdminToken();
+
+      const base64 = await toBase64(file);
+      payload.fileBase64 = base64.split(',')[1];
+      payload.fileName = file.name;
+      payload.fileMime = file.type;
+
+      try {
+        const res = await fetch(GAS_URL, { method: 'POST', body: JSON.stringify(payload) });
+        const json = await res.json();
+        if (json.status === 'success') {
+          alert('Gambar banner berhasil ditambahkan ke slider beranda!');
+          e.target.reset();
+          loadAdminBanner();
+        } else {
+          alert('Gagal: ' + json.message);
+        }
+      } catch (err) {
+        alert('Kesalahan jaringan.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Publikasikan ke Slider Beranda';
+      }
+    }
+
+    async function loadAdminBanner() {
+      const grid = document.getElementById('grid-admin-banner');
+      grid.innerHTML = '<p class="text-slate-500">Memuat banner...</p>';
+      try {
+        const res = await fetch(`${GAS_URL}?action=getBanner`);
+        const json = await res.json();
+        const list = (json.status === 'success' && json.data) ? json.data : [];
+        if (!list.length) {
+          grid.innerHTML = '<p class="text-slate-400 col-span-full">Belum ada banner tambahan (saat ini menampilkan 3 slide bawaan: Kantor, Maklumat Pelayanan, dan Biaya Layanan).</p>';
+          return;
+        }
+        grid.innerHTML = list.map(b => `
+          <div class="border rounded-xl overflow-hidden bg-slate-50 flex flex-col">
+            <img src="${b.Tautan_Gambar}" alt="${b.Judul}" class="h-36 w-full object-cover bg-white">
+            <div class="p-3 flex-1 flex flex-col justify-between gap-2">
+              <div>
+                <div class="font-bold text-slate-800">${b.Judul}</div>
+                <div class="text-[11px] text-slate-500">Lencana: ${b.Subjudul}</div>
+              </div>
+              <button onclick="hapusBanner('${b.ID}')" class="w-full py-1.5 bg-red-100 text-red-700 hover:bg-red-200 rounded-lg font-bold">Hapus Slide</button>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        grid.innerHTML = '<p class="text-red-500">Gagal memuat banner.</p>';
+      }
+    }
+
+    async function hapusBanner(id) {
+      if (!confirm('Hapus slide banner ini dari beranda?')) return;
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'hapusBanner', token: getAdminToken(), id })
+        });
+        const json = await res.json();
+        if (json.status === 'success') loadAdminBanner();
+      } catch (err) {
+        alert('Gagal menghapus banner.');
       }
     }
 
